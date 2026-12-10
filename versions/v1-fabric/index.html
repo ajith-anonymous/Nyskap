@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nyskap — Interactive &amp; Growth Studio</title>
+  <meta name="claude:search" content="A dark, cinematic one-page website for a digital studio that builds websites, SaaS, CRMs, AI automations and ads. Opens with a handwritten signature loader, then a full-screen animated hero, scrolling client logos, a horizontal services track, case studies, a testimonial card deck, FAQs and a contact form. Space and night-sky themed agency portfolio." />
+  <meta name="description" content="Nyskap is a studio building websites, SaaS, CRMs, AI automations and ads that move brands forward." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%230a0b0c%22/%3E%3Ccircle cx=%2232%22 cy=%2232%22 r=%229%22 fill=%22%23ecece7%22/%3E%3Cellipse cx=%2232%22 cy=%2232%22 rx=%2226%22 ry=%229%22 fill=%22none%22 stroke=%22%23ecece7%22 stroke-width=%223%22 transform=%22rotate(-28 32 32)%22/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="is-loading">
+
+  <!-- Shared SVG filters -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <filter id="grain-edge" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="3" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="6" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="grain-soft" x="-2%" y="-5%" width="104%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" seed="9" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="3" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <!-- ink-bleed text distortion (rounded, slightly wobbly letterforms) -->
+    <filter id="td-sm" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="turbulence" baseFrequency="0.08" numOctaves="2" result="t1"/>
+      <feDisplacementMap in="SourceGraphic" in2="t1" scale="0.6" xChannelSelector="R" yChannelSelector="G" result="d1"/>
+      <feGaussianBlur in="d1" stdDeviation="0.3" result="b"/>
+      <feColorMatrix in="b" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 4 -2" result="r"/>
+      <feComposite in="SourceGraphic" in2="r" operator="over" result="c"/>
+      <feTurbulence type="turbulence" baseFrequency="1.8" numOctaves="2" result="t2"/>
+      <feDisplacementMap in="c" in2="t2" scale="0.6" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="td-md" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="turbulence" baseFrequency="0.04" numOctaves="2" result="t1"/>
+      <feDisplacementMap in="SourceGraphic" in2="t1" scale="1.2" xChannelSelector="R" yChannelSelector="G" result="d1"/>
+      <feGaussianBlur in="d1" stdDeviation="0.6" result="b"/>
+      <feColorMatrix in="b" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 4 -2" result="r"/>
+      <feComposite in="SourceGraphic" in2="r" operator="atop" result="c"/>
+      <feTurbulence type="turbulence" baseFrequency="1.2" numOctaves="2" result="t2"/>
+      <feDisplacementMap in="c" in2="t2" scale="1.2" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="td-lg" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="turbulence" baseFrequency="0.02" numOctaves="2" result="t1"/>
+      <feDisplacementMap in="SourceGraphic" in2="t1" scale="2.3" xChannelSelector="R" yChannelSelector="G" result="d1"/>
+      <feGaussianBlur in="d1" stdDeviation="2" result="b"/>
+      <feColorMatrix in="b" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 4 -2" result="r"/>
+      <feComposite in="SourceGraphic" in2="r" operator="atop" result="c"/>
+      <feTurbulence type="turbulence" baseFrequency="0.9" numOctaves="2" result="t2"/>
+      <feDisplacementMap in="c" in2="t2" scale="2.3" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="pen-ink">
+      <feTurbulence type="fractalNoise" baseFrequency="0.7" numOctaves="1" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="1.6"/>
+    </filter>
+  </svg>
+
+  <!-- =========================================================
+       PHASE 1 — LOADER (signature + space warp)
+       ========================================================= -->
+  <div class="loader" id="loader" aria-hidden="true">
+    <canvas class="loader__stars" id="loaderStars"></canvas>
+    <div class="loader__sig">
+      <svg id="signature" viewBox="0 0 900 380" class="sig-svg">
+        <g class="sig-skew" transform="translate(64 0) skewX(-11)">
+        <g class="sig-pens" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" filter="url(#pen-ink)">
+          <!-- N -->
+          <path class="sig-pen" d="M 58 268 C 70 244, 88 172, 104 112 C 110 90, 123 86, 128 104 C 142 160, 168 226, 186 258 C 192 270, 205 269, 208 254 C 219 200, 229 140, 241 96 C 245 82, 256 79, 264 92"/>
+          <!-- yskap (one continuous stroke) -->
+          <path class="sig-pen" d="M 276 196 C 274 228, 282 260, 302 262 C 322 264, 336 236, 342 190 C 340 240, 338 300, 324 338 C 314 362, 288 360, 292 336 C 296 312, 330 286, 372 268 C 386 262, 392 232, 398 192 C 408 214, 424 236, 416 254 C 410 268, 392 268, 386 258 C 400 268, 420 266, 436 254 C 452 236, 468 160, 464 112 C 461 88, 440 92, 442 118 C 444 170, 442 220, 438 264 C 446 230, 468 196, 488 198 C 506 200, 504 228, 470 232 C 490 238, 498 262, 512 264 C 528 266, 540 236, 552 206 C 540 188, 504 194, 500 230 C 498 262, 530 268, 548 232 C 552 220, 556 206, 558 192 C 554 222, 554 256, 574 262 C 590 264, 600 230, 606 190 C 604 250, 598 300, 590 350 C 592 300, 598 240, 622 206 C 642 182, 678 196, 670 232 C 664 262, 626 268, 608 246"/>
+          <!-- underline swoosh -->
+          <path class="sig-pen" d="M 150 312 C 300 296, 520 290, 700 276 C 760 271, 800 262, 822 248"/>
+        </g>
+        <circle class="sig-tip" r="5" cx="-20" cy="-20" fill="#fff"/>
+        </g>
+      </svg>
+      <span class="sig-dot" id="sigDot"></span>
+    </div>
+    <div class="loader__meta">
+      <span>Nyskap&nbsp;Studio</span>
+      <span>Est. 2026 — Orbiting your growth</span>
+    </div>
+    <span class="loader__num" id="loaderNum">000</span>
+  </div>
+
+  <!-- Custom cursor -->
+  <div class="cursor" id="cursor"><span class="cursor__label" id="cursorLabel"></span></div>
+
+  <!-- =========================================================
+       PHASE 2 — HOME / HERO
+       ========================================================= -->
+  <header class="nav" id="nav">
+    <a href="#top" class="nav__logo" aria-label="Nyskap home">
+      <svg viewBox="0 0 64 64" width="44" height="44" aria-hidden="true">
+        <circle cx="32" cy="32" r="9" fill="currentColor"/>
+        <ellipse cx="32" cy="32" rx="28" ry="10" fill="none" stroke="currentColor" stroke-width="3" transform="rotate(-28 32 32)"/>
+        <circle cx="55" cy="19" r="3.4" fill="currentColor"/>
+      </svg>
+    </a>
+    <div class="nav__col nav__brand mono-up td" data-split><span class="sl"><span>Nyskap</span></span><span class="sl"><span>Studio</span></span></div>
+    <div class="nav__col nav__about mono-up td" data-split>
+      <p><span class="sl"><span>Websites, SaaS &amp; AI</span></span><span class="sl"><span>growth studio</span></span></p>
+      <p><span class="sl"><span>Building refined systems</span></span><span class="sl"><span>with gravity and precision.</span></span></p>
+    </div>
+    <nav class="nav__links mono-up" data-split>
+      <span class="sl"><a href="#work" class="tape">Work</a></span>
+      <span class="sl"><a href="#services" class="tape">Services</a></span>
+      <span class="sl"><a href="#cases" class="tape">Cases</a></span>
+      <span class="sl nav__cta"><a href="#contact" class="tape">Start a project</a></span>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero" id="hero">
+      <canvas class="hero__gl" id="heroGL" aria-hidden="true"></canvas>
+      <h1 class="sr-only">Nyskap — websites, SaaS, CRMs, AI automations and ads studio</h1>
+      <div class="hero__foot mono-up td" aria-hidden="true" data-split>
+        <span class="sl"><span class="hero__scroll">(Scroll)</span></span>
+        <span class="sl"><span>/01</span></span>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         PHASE 3 — WORK
+         ========================================================= -->
+    <section class="work section" id="work">
+      <div class="section__head">
+        <p class="label">/02 &nbsp;Good work. Great orbits.</p>
+        <p class="label label--mute hide-sm">D2C · SaaS · Fintech · Wellness · Retail</p>
+      </div>
+
+      <div class="marquee-wrap" data-cursor="Pause">
+        <div class="marquee" style="--dur:40s">
+          <div class="marquee__group" id="logoGroup"></div>
+          <div class="marquee__group" aria-hidden="true" id="logoGroupClone"></div>
+        </div>
+      </div>
+
+      <div class="work__intro">
+        <h2 class="display reveal">Selected work, <em>launched</em><br>into the wild</h2>
+        <p class="body-lg reveal">A few recent missions — brand sites, platforms and automation stacks built to pull customers in like gravity.</p>
+      </div>
+
+      <div class="work__grid" id="workGrid"></div>
+    </section>
+
+    <!-- SERVICES -->
+    <section class="services" id="services">
+      <div class="services__statement section">
+        <p class="label">/03 &nbsp;Services</p>
+        <h2 class="statement reveal">
+          Nyskap turns ideas into systems that orbit your customers and <em>compound growth.</em> We partner with founders and brands on ads, AI automations, websites, CRMs and SaaS — bringing strategy, design and engineering together to shape how they <em>launch, scale and perform.</em>
+        </h2>
+      </div>
+
+      <div class="services__pin" id="servicesPin">
+        <div class="services__bar">
+          <p class="label">What we launch</p>
+          <p class="label label--mute"><span id="svcIdx">01</span> / 05</p>
+        </div>
+        <div class="services__track" id="servicesTrack">
+          <svg class="services__orbit" id="svcOrbit" preserveAspectRatio="none">
+            <path id="svcPath" d="" fill="none" />
+            <path id="svcPathLit" d="" fill="none" />
+          </svg>
+          <span class="services__comet" id="svcComet"></span>
+        </div>
+        <div class="services__progress"><span id="svcProgress"></span></div>
+      </div>
+    </section>
+
+    <!-- CASE STUDIES -->
+    <section class="cases section" id="cases">
+      <div class="section__head">
+        <p class="label">/04 &nbsp;Case studies</p>
+        <p class="label label--mute">Hover to preview</p>
+      </div>
+      <h2 class="display reveal">Missions <em>logged</em></h2>
+      <ul class="cases__list" id="casesList"></ul>
+      <div class="cases__preview" id="casesPreview"><div class="cases__preview-inner" id="casesPreviewInner"></div></div>
+    </section>
+
+    <!-- VOICES -->
+    <section class="voices section" id="voices">
+      <div class="voices__left">
+        <p class="label">/05 &nbsp;Voices</p>
+        <h2 class="voices__title reveal">Gravity is earned.<br>Not marketed.</h2>
+        <div class="voices__counter">
+          <span class="voices__num" id="vNum">01</span>
+          <div class="voices__meta">
+            <span class="label label--mute">of <span id="vTotal">06</span> founders &amp; operators</span>
+            <div class="voices__bar"><span id="vBar"></span></div>
+          </div>
+          <div class="voices__arrows">
+            <button class="circle-btn" id="vPrev" aria-label="Previous testimonial">←</button>
+            <button class="circle-btn" id="vNext" aria-label="Next testimonial">→</button>
+          </div>
+        </div>
+        <div class="voices__clients" id="vClients"></div>
+      </div>
+      <div class="voices__right">
+        <div class="deck" id="deck"></div>
+        <p class="label label--mute center deck__hint">Drag the card or use ← → to flip through</p>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="faq section" id="faq">
+      <div class="faq__left">
+        <p class="label">/06 &nbsp;FAQ</p>
+        <h2 class="display reveal">Questions from<br><em>mission control</em></h2>
+      </div>
+      <div class="faq__list" id="faqList"></div>
+    </section>
+
+    <!-- CONNECT -->
+    <section class="contact section" id="contact">
+      <div class="contact__left">
+        <p class="label">/07 &nbsp;Let's connect</p>
+        <h2 class="contact__title reveal">Got a project<br>in <em>orbit?</em></h2>
+        <p class="body-lg">Tell us where you want to go. We reply within one business day with next steps and a rough plan.</p>
+        <div class="contact__direct mono-up">
+          <a href="mailto:hello@nyskap.studio" class="link-roll"><span>hello@nyskap.studio</span></a>
+          <span class="label--mute">Mon–Fri · 10:00–19:00</span>
+        </div>
+      </div>
+      <form class="form" id="contactForm" novalidate>
+        <div class="form__row">
+          <label class="field"><span class="field__label">Your name</span><input name="name" required autocomplete="name" placeholder="Jane Doe"></label>
+          <label class="field"><span class="field__label">Email</span><input name="email" type="email" required autocomplete="email" placeholder="jane@company.com"></label>
+        </div>
+        <label class="field"><span class="field__label">Company</span><input name="company" autocomplete="organization" placeholder="Company / brand"></label>
+        <fieldset class="field">
+          <legend class="field__label">What do you need?</legend>
+          <div class="chips">
+            <label class="chip"><input type="checkbox" name="svc" value="Ads"><span>Ads</span></label>
+            <label class="chip"><input type="checkbox" name="svc" value="AI Automations"><span>AI Automations</span></label>
+            <label class="chip"><input type="checkbox" name="svc" value="Websites"><span>Websites</span></label>
+            <label class="chip"><input type="checkbox" name="svc" value="CRMs"><span>CRMs</span></label>
+            <label class="chip"><input type="checkbox" name="svc" value="SaaS"><span>SaaS</span></label>
+          </div>
+        </fieldset>
+        <fieldset class="field">
+          <legend class="field__label">Budget</legend>
+          <div class="chips">
+            <label class="chip"><input type="radio" name="budget" value="<5k"><span>&lt; $5k</span></label>
+            <label class="chip"><input type="radio" name="budget" value="5-15k"><span>$5k – 15k</span></label>
+            <label class="chip"><input type="radio" name="budget" value="15-50k"><span>$15k – 50k</span></label>
+            <label class="chip"><input type="radio" name="budget" value="50k+"><span>$50k +</span></label>
+          </div>
+        </fieldset>
+        <label class="field"><span class="field__label">Tell us about it</span><textarea name="message" rows="4" required placeholder="Goals, timeline, links…"></textarea></label>
+        <button class="btn-launch" type="submit"><span class="btn-launch__text">Launch message</span><span class="btn-launch__icon">↗</span></button>
+        <p class="form__status" id="formStatus" role="status"></p>
+      </form>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer" id="footer">
+    <div class="footer__top">
+      <div>
+        <p class="label">Nyskap Studio</p>
+        <p class="body-lg footer__lead">Websites, SaaS, CRMs, AI automations &amp; ads — engineered to compound.</p>
+      </div>
+      <div class="footer__cols mono-up">
+        <div><p class="label--mute">Explore</p><a href="#work" data-scramble>Work</a><a href="#services" data-scramble>Services</a><a href="#cases" data-scramble>Cases</a><a href="#faq" data-scramble>FAQ</a></div>
+        <div><p class="label--mute">Social</p><a href="#" data-scramble>Instagram</a><a href="#" data-scramble>LinkedIn</a><a href="#" data-scramble>Behance</a><a href="#" data-scramble>X / Twitter</a></div>
+        <div><p class="label--mute">Contact</p><a href="mailto:hello@nyskap.studio" data-scramble>hello@nyskap.studio</a><a href="#contact" data-scramble>Start a project</a></div>
+      </div>
+    </div>
+    <div class="footer__name" id="footerName" aria-label="Nyskap">
+      <canvas class="footer__stars" id="footerStars"></canvas>
+      <div class="footer__word" id="footerWord"></div>
+    </div>
+    <div class="footer__bottom mono-up">
+      <span>© 2026 Nyskap Studio</span>
+      <span class="hide-sm" id="localTime">—</span>
+      <a href="#top" data-scramble>Back to orbit ↑</a>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/loader.js"></script>
+  <script src="js/hero.js"></script>
+  <script src="js/sections.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
