@@ -726,3 +726,6 @@ html, body { overflow-x: clip; }
   .hero__fog { height: 20%; }
   .hero__ghost .gc { background: linear-gradient(180deg, rgba(220,236,230,.26) 0%, rgba(220,236,230,.08) 100%); -webkit-background-clip: text; background-clip: text; }
 }
+
+/* the word leaving the sky fades as one piece */
+.hero__ghost .gw.is-leaving .gc { transition-delay: 0s !important; transition-duration: 1s; }

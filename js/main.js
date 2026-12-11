@@ -136,26 +136,29 @@
       if (slot.at === 'tr') { w.style.left = (W - padX - ww) + 'px'; w.style.top = (topY + (narrow ? wh * 1.1 : H * .035)) + 'px'; }
       if (slot.at === 'bm') { w.style.left = (W - ww) / 2 + 'px'; w.style.top = (tagBot + H * (narrow ? .025 : .085)) + 'px'; }
     }
-    function show(slot) {
-      if (slot.live || scrollY > hero.offsetHeight * .8 || document.hidden) return;
+    // one word on screen at a time: fade in, hold, fade out, then the next one starts
+    const HOLD = 2600, GAP = 700;
+    function show(slot, done) {
+      if (scrollY > hero.offsetHeight * .8 || document.hidden) { setTimeout(done, 800); return; }
       const w = document.createElement('span'); w.className = 'gw';
       w.innerHTML = [...slot.word].map(c => `<span class="gc is-pre">${c}</span>`).join('');
       w.style.visibility = 'hidden';
       ghost.appendChild(w);
       place(w, slot);
       w.style.visibility = '';
-      slot.live = true;
       w.getBoundingClientRect();
       const gcs = [...w.children];
       gcs.forEach((c, i) => setTimeout(() => c.classList.remove('is-pre'), i * 55));
+      const inMs = gcs.length * 55 + 1400;                 // last letter fully in
       setTimeout(() => {
-        gcs.forEach((c, i) => setTimeout(() => c.classList.add('is-out'), i * 35));
-        setTimeout(() => { w.remove(); slot.live = false; }, 1500 + gcs.length * 35);
-      }, 4600);
+        w.classList.add('is-leaving');                     // whole word fades out together
+        gcs.forEach(c => c.classList.add('is-out'));
+        const outMs = 1200;                                // fully gone before the next word starts
+        setTimeout(() => { w.remove(); setTimeout(done, GAP); }, outMs);
+      }, inMs + HOLD);
     }
-    const next = () => { show(slots[si]); si = (si + 1) % slots.length; };
-    next(); setTimeout(next, 900); setTimeout(next, 1800);
-    setInterval(next, 2200);
+    const next = () => { const slot = slots[si]; si = (si + 1) % slots.length; show(slot, next); };
+    next();
   }
 
   /* ---------- hamburger menu ---------- */

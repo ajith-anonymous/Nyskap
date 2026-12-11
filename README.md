@@ -7,7 +7,7 @@ Plain HTML, CSS and JavaScript. Libraries (GSAP, Lenis, three.js) load from a CD
 ## Run locally
 
 ```
-python -m http.server 5173
+python tools/serve.py
 ```
 
 Then open http://localhost:5173. Add `?skip` to the URL to skip the loader.
