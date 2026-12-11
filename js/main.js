@@ -54,14 +54,13 @@
      1. NYSKAP comes into focus, centre screen
      2. it shrinks and flies into the top-left brand slot
      3. the logo pops, the tagline writes itself left to right
-     4. faded service words drift in at random spots around it   */
+     4. "SYSTEMS" in the headline starts flipping through what we build   */
   const hero = document.getElementById('hero');
   const navEl = document.getElementById('nav');
   const word = document.getElementById('heroWord');
   const brandName = document.querySelector('.nav__brand-name');
   const line = document.getElementById('heroLine');
   const sub = document.querySelector('.hero__sub');
-  const ghost = document.getElementById('heroGhost');
   const esc = c => (c === '&' ? '&amp;' : c === '<' ? '&lt;' : c);
   const wait = ms => new Promise(r => setTimeout(r, ms));
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -85,7 +84,7 @@
     if (reduced) {
       navEl.classList.add('is-branded'); word.parentElement.classList.add('is-gone');
       lcs.forEach(c => c.classList.remove('is-pre')); sub.classList.add('is-in'); revealChrome();
-      lenis && lenis.start(); startGhosts(); return;
+      lenis && lenis.start(); return;
     }
     // 1 — focus in
     chs.forEach((c, i) => setTimeout(() => c.classList.remove('is-pre'), 150 + i * 90));
@@ -108,57 +107,77 @@
     lcs.forEach((c, i) => setTimeout(() => c.classList.remove('is-pre'), i * 34));
     await wait(lcs.length * 34 + 250);
     sub.classList.add('is-in');
-    await wait(500);
-    startGhosts();
+    setTimeout(startFlip, 2000);
   }
 
-  /* ---------- faded words in three fixed spots around the headline ----------
-     top-left: Websites · bottom-middle: AI Automations · top-right: SaaS
-     each fades up out of a blur, lingers, drifts away, then returns          */
-  function startGhosts() {
-    const slots = [
-      { word: 'Websites', at: 'tl', size: [.042, .13] },
-      { word: 'AI Automations', at: 'bm', size: [.034, .1] },
-      { word: 'SaaS', at: 'tr', size: [.048, .14] },
-    ];
-    let si = 0;
-    function place(w, slot) {
-      const W = hero.clientWidth, H = hero.clientHeight, hr = hero.getBoundingClientRect();
-      const tr = document.querySelector('.hero__tag').getBoundingClientRect();
-      const tagTop = tr.top - hr.top, tagBot = tr.bottom - hr.top;
-      const narrow = W < 700, padX = narrow ? Math.max(18, W * .04) : W * .07;
-      w.style.fontSize = Math.round(W * slot.size[narrow ? 1 : 0]) + 'px';
-      const ww = w.offsetWidth, wh = w.offsetHeight;
-      const topY = narrow
-        ? Math.max(H * .14, Math.min(H * .2, tagTop - wh - H * .05))
-        : Math.max(H * .14, Math.min(H * .17, tagTop - wh - H * .12));   // desktop: well clear of the headline
-      if (slot.at === 'tl') { w.style.left = padX + 'px'; w.style.top = topY + 'px'; }
-      if (slot.at === 'tr') { w.style.left = (W - padX - ww) + 'px'; w.style.top = (topY + (narrow ? wh * 1.1 : H * .035)) + 'px'; }
-      if (slot.at === 'bm') { w.style.left = (W - ww) / 2 + 'px'; w.style.top = (tagBot + H * (narrow ? .025 : .085)) + 'px'; }
+  /* ---------- "SYSTEMS" flips into what we build ----------
+     Systems → Websites → Automations → SaaS → Systems …
+     split-flap style: old letters tip away, new ones flip in; the slot's
+     width eases to the new word so the line re-centres smoothly          */
+  function startFlip() {
+    const target = [...line.querySelectorAll('.lw')].find(w => w.textContent.toUpperCase() === 'SYSTEMS');
+    if (!target) return;
+    const words = ['Systems', 'Websites', 'Automations', 'SaaS'];
+    let wi = 0;
+    const slot = document.createElement('span');
+    slot.className = 'flip';
+    slot.setAttribute('aria-hidden', 'true');
+    const make = txt => {
+      const w = document.createElement('span');
+      w.className = 'flip__word';
+      w.innerHTML = [...txt].map(c => `<span class="fc">${esc(c)}</span>`).join('');
+      return w;
+    };
+    let cur = make(words[0]);
+    slot.appendChild(cur);
+    target.replaceWith(slot);
+    const hl = slot.closest('.hl');
+    // fit: on wide screens the slot shares a line with "WE BUILD"; shrink a long word so the line never wraps
+    // width of "WE BUILD " — everything on the line except the slot
+    let others = 0;
+    const measureOthers = () => {
+      slot.style.width = cur.offsetWidth + 'px';
+      const r = document.createRange(); r.setStartBefore(hl.firstChild); r.setEndBefore(slot);
+      others = r.getBoundingClientRect().width;
+    };
+    const fit = w => {
+      w.style.fontSize = '';
+      if (innerWidth < 701) return;                       // phone: the slot has its own line
+      const avail = document.querySelector('.hero__tag').clientWidth;
+      const k = Math.min(1, (avail - others - 8) / w.offsetWidth);
+      if (k < 1) w.style.fontSize = k + 'em';
+    };
+    slot.style.transition = 'none';
+    measureOthers();
+    slot.style.transition = '';
+    fit(cur);
+    slot.style.width = cur.offsetWidth + 'px';
+    addEventListener('resize', () => { cur.style.fontSize = ''; slot.style.transition = 'none'; measureOthers(); fit(cur); slot.style.width = cur.offsetWidth + 'px'; slot.style.transition = ''; });
+
+    const ease = 'cubic-bezier(.65,0,.35,1)';
+    function flipTo(txt) {
+      const old = cur, nu = make(txt);
+      nu.classList.add('is-in');
+      slot.appendChild(nu);
+      fit(nu);
+      slot.style.width = nu.offsetWidth + 'px';
+      [...old.children].forEach((c, i) => c.animate(
+        [{ transform: 'rotateX(0deg)', opacity: 1 }, { transform: 'rotateX(90deg) translateY(-.08em)', opacity: 0 }],
+        { duration: 340, delay: i * 28, easing: 'cubic-bezier(.55,0,1,.45)', fill: 'forwards' }));
+      const outEnd = 340 + old.children.length * 28;
+      const inStart = Math.round(outEnd * .75);            // new letters start as the old ones finish
+      [...nu.children].forEach((c, i) => c.animate(
+        [{ transform: 'rotateX(-90deg) translateY(.08em)', opacity: 0 }, { transform: 'rotateX(0deg)', opacity: 1 }],
+        { duration: 620, delay: inStart + i * 40, easing: 'cubic-bezier(.16,1,.3,1)', fill: 'both' }));
+      setTimeout(() => { old.remove(); nu.classList.remove('is-in'); }, inStart + nu.children.length * 40 + 670);
+      cur = nu;
     }
-    // one word on screen at a time: fade in, hold, fade out, then the next one starts
-    const HOLD = 2600, GAP = 700;
-    function show(slot, done) {
-      if (scrollY > hero.offsetHeight * .8 || document.hidden) { setTimeout(done, 800); return; }
-      const w = document.createElement('span'); w.className = 'gw';
-      w.innerHTML = [...slot.word].map(c => `<span class="gc is-pre">${c}</span>`).join('');
-      w.style.visibility = 'hidden';
-      ghost.appendChild(w);
-      place(w, slot);
-      w.style.visibility = '';
-      w.getBoundingClientRect();
-      const gcs = [...w.children];
-      gcs.forEach((c, i) => setTimeout(() => c.classList.remove('is-pre'), i * 55));
-      const inMs = gcs.length * 55 + 1400;                 // last letter fully in
-      setTimeout(() => {
-        w.classList.add('is-leaving');                     // whole word fades out together
-        gcs.forEach(c => c.classList.add('is-out'));
-        const outMs = 1200;                                // fully gone before the next word starts
-        setTimeout(() => { w.remove(); setTimeout(done, GAP); }, outMs);
-      }, inMs + HOLD);
-    }
-    const next = () => { const slot = slots[si]; si = (si + 1) % slots.length; show(slot, next); };
-    next();
+    const HOLD = 2600;
+    setInterval(() => {
+      if (document.hidden || scrollY > hero.offsetHeight) return;
+      wi = (wi + 1) % words.length;
+      flipTo(words[wi]);
+    }, HOLD);
   }
 
   /* ---------- hamburger menu ---------- */
