@@ -741,3 +741,8 @@ html, body { overflow-x: clip; }
   .flip__word { line-height: .94; }
 }
 @media (prefers-reduced-motion: reduce) { .flip { transition: none; } }
+
+/* headline: three fixed lines on every screen — WE BUILD / [flipping word] / THAT GROW YOU. */
+.hero__line .hl, .hero__line .hl + .hl { display: block; }
+.hero__line .hl + .hl::before { content: none; }
+.flip { display: block; margin: 0 auto; }

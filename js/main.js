@@ -132,7 +132,7 @@
     slot.appendChild(cur);
     target.replaceWith(slot);
     const hl = slot.closest('.hl');
-    // fit: on wide screens the slot shares a line with "WE BUILD"; shrink a long word so the line never wraps
+    // fit: the slot has its own line; shrink a word only if it's wider than the screen allows
     // width of "WE BUILD " — everything on the line except the slot
     let others = 0;
     const measureOthers = () => {
@@ -142,7 +142,6 @@
     };
     const fit = w => {
       w.style.fontSize = '';
-      if (innerWidth < 701) return;                       // phone: the slot has its own line
       const avail = document.querySelector('.hero__tag').clientWidth;
       const k = Math.min(1, (avail - others - 8) / w.offsetWidth);
       if (k < 1) w.style.fontSize = k + 'em';
