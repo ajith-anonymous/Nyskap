@@ -843,3 +843,16 @@ body { background: transparent; }
   .logo-cell:hover img { transform: scale(1.06); }
 }
 @media (hover: none) { .logo-cell:hover { background: none; } }
+
+/* hero -> page: no edge. The hero has no box of its own; its aurora and rocks
+   dissolve towards the bottom and the shared starfield shows through */
+.hero { background: transparent; }
+.hero__fog { display: none; }
+.hero__gl {
+  -webkit-mask-image: linear-gradient(to bottom, #000 50%, rgba(0,0,0,.72) 66%, rgba(0,0,0,.28) 84%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 50%, rgba(0,0,0,.72) 66%, rgba(0,0,0,.28) 84%, transparent 100%);
+}
+.hero__rocks {
+  -webkit-mask-image: linear-gradient(to bottom, #000 76%, rgba(0,0,0,.8) 84%, rgba(0,0,0,.25) 94%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 76%, rgba(0,0,0,.8) 84%, rgba(0,0,0,.25) 94%, transparent 100%);
+}

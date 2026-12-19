@@ -13,6 +13,7 @@ window.NYSKAP = {
     { name: 'Client signature logo', file: 'signature', w: 799, hpx: 280, h: 27, dark: true },
     { name: 'Ma Chilli Patnam', file: 'ma-chilli-patnam', w: 679, hpx: 628, h: 52, dark: true },
     { name: 'Twinklestar Gold & Diamonds', file: 'twinklestar', w: 642, hpx: 617, h: 58 },
+    { name: 'Reinc Capital', file: 'reinc-capital', w: 1430, hpx: 400, h: 33, dark: true },
   ],
 
   work: [

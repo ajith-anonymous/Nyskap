@@ -81,9 +81,9 @@
       glow.style.setProperty('--g1', `hsla(${TONES[cur][0]},.22)`);
       glow.style.setProperty('--g2', `hsla(${TONES[cur][1]},.16)`);
     }
-    // fade the whole sky in as the hero (which has its own sky) scrolls away
+    // the hero dissolves at its bottom edge, so the shared sky must be there as soon as scrolling starts
     const hh = hero ? hero.offsetHeight : innerHeight;
-    const k = Math.min(1, Math.max(0, (scrollY - hh * 0.35) / (hh * 0.5)));
+    const k = Math.min(1, Math.max(0, scrollY / (hh * 0.22)));
     if (Math.abs(k - skyIn) > 0.001 || (k === 0) !== (skyIn === 0)) document.documentElement.style.setProperty('--space-in', k.toFixed(3));
     skyIn = k;
   }
