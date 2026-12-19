@@ -13,6 +13,9 @@
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body class="is-loading">
+  <!-- deep space behind every section: starfield + aurora glow (js/space.js) -->
+  <canvas class="space" id="space" aria-hidden="true"></canvas>
+  <div class="space-glow" id="spaceGlow" aria-hidden="true"></div>
 
   <!-- Shared SVG filters -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -136,7 +139,7 @@
       <div class="hero__title" aria-hidden="true"><span class="hero__word" id="heroWord">NYSKAP</span></div>
       <div class="hero__tag">
         <h1 class="hero__line" id="heroLine" aria-label="We build systems that grow you."><span class="hl">We build</span><span class="hl">systems</span><span class="hl">that <em>grow you.</em></span></h1>
-        <p class="hero__sub mono-up td" data-split="late"><span class="sl"><span>Websites, AI automations, SaaS, CRMs</span></span><span class="sl"><span>that move brands forward.</span></span></p>
+        <p class="hero__sub mono-up td" data-split="late"><span class="sl"><span>Built for a universe of possibilities.</span></span></p>
       </div>
       <canvas class="hero__rocks" id="heroRocks" aria-hidden="true"></canvas>
       <div class="hero__fog" aria-hidden="true"></div>
@@ -155,8 +158,8 @@
         <p class="label label--mute hide-sm">D2C · SaaS · Fintech · Wellness · Retail</p>
       </div>
 
-      <div class="marquee-wrap" data-cursor="Pause">
-        <div class="marquee" style="--dur:40s">
+      <div class="marquee-wrap">
+        <div class="marquee" style="--dur:70s">
           <div class="marquee__group" id="logoGroup"></div>
           <div class="marquee__group" aria-hidden="true" id="logoGroupClone"></div>
         </div>
@@ -316,5 +319,6 @@
   <script type="module" src="js/rocks.js"></script>
   <script src="js/sections.js"></script>
   <script src="js/main.js"></script>
+  <script src="js/space.js"></script>
 </body>
 </html>

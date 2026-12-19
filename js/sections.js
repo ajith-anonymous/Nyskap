@@ -7,9 +7,13 @@
   const pad2 = n => String(n).padStart(2, '0');
 
   /* ---------------- WORK: logo marquee + grid ---------------- */
-  const logoHTML = D.logos.map(l => `<div class="logo-cell"><span class="wm" style='${l.style}'>${l.name}</span></div>`).join('');
-  $('#logoGroup').innerHTML = logoHTML;
-  $('#logoGroupClone').innerHTML = logoHTML;
+  const logoRun = named => D.logos.map(l => {
+    const img = (suffix, cls, alt) => `<img class="${cls}" src="assets/img/clients/${l.file}${suffix}.webp" width="${l.w}" height="${l.hpx}" alt="${alt}" draggable="false">`;
+    return `<div class="logo-cell" style="--h:${l.h}%"${named ? '' : ' aria-hidden="true"'}>${l.dark ? img('-dark', 'logo-rest', named ? l.name : '') + img('', 'logo-hover', '') : img('', '', named ? l.name : '')}</div>`;
+  }).join('');
+  // two runs per group, so the strip stays full on very wide screens
+  $('#logoGroup').innerHTML = logoRun(true) + logoRun(false);
+  $('#logoGroupClone').innerHTML = logoRun(false) + logoRun(false);
 
   $('#workGrid').innerHTML = D.work.map(w => `
     <a class="work-card reveal" href="#cases" data-cursor="View">

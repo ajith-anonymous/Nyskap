@@ -78,6 +78,9 @@
   const revealChrome = () => document.querySelectorAll('[data-split]:not([data-split="late"])')
     .forEach((el, i) => setTimeout(() => el.classList.add('is-in'), i * 120));
 
+  const HOLD = 1800;        // ms every headline word stays still and fully readable
+  const LETTER_IN = 620;    // ms one letter takes to settle
+
   async function heroIntro() {
     const chs = [...word.querySelectorAll('.ch')];
     const lcs = [...line.querySelectorAll('.lc')];
@@ -105,9 +108,15 @@
     await wait(350);
     // tagline writes left to right
     lcs.forEach((c, i) => setTimeout(() => c.classList.remove('is-pre'), i * 34));
+    // the first word gets the same time on screen as the rest: count from when
+    // its own last letter has settled, not from the end of the whole intro
+    const lastLetter = [...line.querySelectorAll('.hl')][1].querySelector('.lc:last-child');
+    let flipping = false;
+    const armFlip = () => { if (!flipping) { flipping = true; setTimeout(startFlip, HOLD); } };
+    lastLetter.addEventListener('transitionend', e => { if (e.propertyName === 'opacity') armFlip(); });
+    setTimeout(armFlip, 5000);   // safety net if the transition never reports back
     await wait(lcs.length * 34 + 250);
     sub.classList.add('is-in');
-    setTimeout(startFlip, 2000);
   }
 
   /* ---------- "SYSTEMS" flips into what we build ----------
@@ -165,18 +174,20 @@
         { duration: 340, delay: i * 28, easing: 'cubic-bezier(.55,0,1,.45)', fill: 'forwards' }));
       const outEnd = 340 + old.children.length * 28;
       const inStart = Math.round(outEnd * .75);            // new letters start as the old ones finish
-      [...nu.children].forEach((c, i) => c.animate(
+      const anims = [...nu.children].map((c, i) => c.animate(
         [{ transform: 'rotateX(-90deg) translateY(.08em)', opacity: 0 }, { transform: 'rotateX(0deg)', opacity: 1 }],
-        { duration: 620, delay: inStart + i * 40, easing: 'cubic-bezier(.16,1,.3,1)', fill: 'both' }));
-      setTimeout(() => { old.remove(); nu.classList.remove('is-in'); }, inStart + nu.children.length * 40 + 670);
+        { duration: LETTER_IN, delay: inStart + i * 40, easing: 'cubic-bezier(.16,1,.3,1)', fill: 'both' }));
       cur = nu;
+      // resolves when the last letter has really landed, even on a slow device
+      return anims[anims.length - 1].finished.then(() => { old.remove(); nu.classList.remove('is-in'); });
     }
-    const HOLD = 2600;
-    setInterval(() => {
-      if (document.hidden || scrollY > hero.offsetHeight) return;
+    // each word holds for HOLD after it has settled, however long it is
+    const next = () => {
+      if (document.hidden || scrollY > hero.offsetHeight) { setTimeout(next, 400); return; }
       wi = (wi + 1) % words.length;
-      flipTo(words[wi]);
-    }, HOLD);
+      flipTo(words[wi]).then(() => setTimeout(next, HOLD));
+    };
+    next();
   }
 
   /* ---------- hamburger menu ---------- */

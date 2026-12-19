@@ -3,16 +3,16 @@
    and logos for real ones before launch.
    ========================================================= */
 window.NYSKAP = {
-  // Placeholder wordmarks (rendered as styled text). Replace with real client logo files.
+  // Client logos: assets/img/clients/<file>.webp in brand colours. dark: true = has a
+  // <file>-dark.webp, used at rest because the original is too dark to read on the night background.
+  // h = height as a share of the cell, tuned by eye so all logos look equally heavy.
   logos: [
-    { name: 'Orbitly', style: 'font-weight:700' },
-    { name: 'Kosmo', style: 'font-weight:500;letter-spacing:.08em' },
-    { name: 'Halcyon', style: 'font-weight:800;letter-spacing:-.05em' },
-    { name: 'Meteora', style: 'font-weight:400' },
-    { name: 'Veda.', style: 'font-weight:800' },
-    { name: 'Northstar', style: 'font-weight:600;letter-spacing:.12em;font-size:.8em' },
-    { name: 'Lumen&Co', style: 'font-weight:500' },
-    { name: 'Gravity', style: 'font-weight:700;letter-spacing:-.04em' },
+    { name: 'Tattva Realty & Infra', file: 'tattva', w: 494, hpx: 612, h: 56 },
+    { name: 'Sundae Social', file: 'sundae-social', w: 935, hpx: 532, h: 36 },
+    { name: 'Surya Gold and Diamonds', file: 'surya', w: 789, hpx: 618, h: 53 },
+    { name: 'Client signature logo', file: 'signature', w: 799, hpx: 280, h: 27, dark: true },
+    { name: 'Ma Chilli Patnam', file: 'ma-chilli-patnam', w: 679, hpx: 628, h: 52, dark: true },
+    { name: 'Twinklestar Gold & Diamonds', file: 'twinklestar', w: 642, hpx: 617, h: 58 },
   ],
 
   work: [

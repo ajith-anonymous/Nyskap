@@ -149,9 +149,19 @@ body::after {
   color: var(--ink);
   pointer-events: none;
 }
-/* pure white over the hero; invert over light sections once scrolled */
-.nav.is-condensed { mix-blend-mode: difference; }
-.nav.is-menu { mix-blend-mode: normal; }
+/* frosted band behind the header once scrolled: whatever passes under it
+   blurs and dims instead of colliding with the logo and menu */
+.nav::before {
+  content: ""; position: absolute; left: 0; right: 0; top: 0; height: calc(100% + 8px);
+  z-index: -1; pointer-events: none;
+  background: linear-gradient(to bottom, rgba(5,13,15,.9) 0%, rgba(5,13,15,.8) 100%);
+  -webkit-backdrop-filter: blur(14px) saturate(1.2); backdrop-filter: blur(14px) saturate(1.2);
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 86%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 86%, transparent 100%);
+  opacity: 0; transition: opacity .5s ease;
+}
+.nav.is-condensed::before { opacity: 1; }
+.nav.is-menu::before { opacity: 0; }
 .nav > * { pointer-events: auto; }
 .nav__home { display: flex; align-items: center; gap: clamp(14px, 2vw, 34px); color: inherit; }
 .nav__logo { width: clamp(46px, 4.6vw, 80px); display: block; transition: transform .6s var(--ease-out); }
@@ -746,3 +756,90 @@ html, body { overflow-x: clip; }
 .hero__line .hl, .hero__line .hl + .hl { display: block; }
 .hero__line .hl + .hl::before { content: none; }
 .flip { display: block; margin: 0 auto; }
+
+/* =========================================================
+   DEEP SPACE — one sky behind the whole page
+   ========================================================= */
+html { background: var(--bg); }
+body { background: transparent; }
+.space, .space-glow { position: fixed; inset: 0; pointer-events: none; z-index: -1; opacity: var(--space-in, 0); }
+.space { width: 100%; height: 100%; display: block; }
+.space-glow {
+  --g1: hsla(152,68%,52%,.16); --g2: hsla(186,60%,45%,.12);
+  background:
+    radial-gradient(60% 45% at 78% 12%, var(--g1), transparent 70%),
+    radial-gradient(55% 40% at 12% 88%, var(--g2), transparent 70%);
+  transition: --g1 1.6s ease, --g2 1.6s ease, background 1.6s ease;
+  animation: sky-drift 26s ease-in-out infinite alternate;
+}
+@property --g1 { syntax: '<color>'; inherits: true; initial-value: transparent; }
+@property --g2 { syntax: '<color>'; inherits: true; initial-value: transparent; }
+@keyframes sky-drift {
+  0%   { transform: translate3d(0, 0, 0) scale(1); }
+  50%  { transform: translate3d(-3%, 2%, 0) scale(1.06); }
+  100% { transform: translate3d(2%, -2%, 0) scale(1.02); }
+}
+@media (prefers-reduced-motion: reduce) { .space-glow { animation: none; } }
+
+/* the hero's night fades into the shared sky instead of stopping at an edge */
+.hero__fog { height: 38%; background: linear-gradient(to top, rgba(5,13,15,1) 0%, rgba(4,11,13,.7) 30%, rgba(2,8,10,0) 100%); }
+@media (min-width: 701px) { .hero__fog { height: 26%; } }
+
+/* sections become windows onto the sky */
+.services { background: transparent; }
+.svc { background: rgba(10, 26, 29, .72); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+.svc.is-active { background: var(--white); }
+.work-card__media { box-shadow: 0 30px 80px -30px rgba(0,0,0,.8); }
+
+/* Voices + FAQ: from white paper to night, so the page never leaves space */
+.voices, .faq { background: transparent; color: var(--ink); }
+.voices .label, .faq .label { color: var(--ink); }
+.voices .label--mute { color: var(--mute); }
+.faq .display em, .voices .display em { color: #8c8d8c; }
+.voices__bar { background: var(--line); }
+.voices__bar span { background: var(--ink); }
+.circle-btn { border-color: var(--line-2); }
+.circle-btn:hover { background: var(--white); color: var(--black); }
+.voices__clients { border-color: var(--line-2); background: rgba(5, 13, 15, .5); }
+.vclient { border-color: var(--line) !important; color: rgba(255,255,255,.4); }
+.vclient:hover { color: var(--white); }
+.vclient.is-active { background: var(--white); color: var(--black); }
+.vcard { box-shadow: 0 40px 90px -20px rgba(0,0,0,.75), 0 0 0 1px rgba(255,255,255,.06); }
+.vcard[data-skin="1"] { background: #0b1416; }
+.faq__list, .qa { border-color: var(--line-2); }
+.qa__plus { border-color: var(--line-2); }
+.qa__q:hover .qa__plus, .qa.is-open .qa__plus { background: var(--white); border-color: var(--white); color: var(--black); }
+.qa__a p { color: var(--mute); }
+
+/* faint horizon lines where one section hands over to the next */
+.cases, .voices, .contact { border-top: 1px solid transparent; border-image: linear-gradient(90deg, transparent, rgba(120, 230, 190, .22), transparent) 1; }
+
+/* gradient letters: tight tracking makes each letter's box narrower than its
+   glyph, and the gradient only paints inside the box. Widen the box, cancel the
+   extra width with margins, so edges of S, W, A… are never cut off */
+.hero__line .lc, .flip .fc, .hero__word .ch { padding-inline: .09em; margin-inline: -.09em; }
+.fl { margin-inline: -.05em; }
+.fl__a, .fl__b { padding-inline: .05em; }
+.hero__line { letter-spacing: -.03em; }
+
+/* scrolled header: slim bar, so it covers as little of the page as possible */
+.nav { transition: padding .5s var(--ease-out); }
+.nav.is-condensed { padding-top: 12px; padding-bottom: 12px; align-items: center; }
+.nav .nav__logo { transition: transform .6s var(--ease-out), width .5s var(--ease-out); }
+.nav.is-condensed .nav__logo { width: 40px; }
+@media (max-width: 700px) {
+  .nav.is-condensed { padding-top: 8px; padding-bottom: 8px; }
+  .nav.is-condensed .nav__logo { width: 34px; }
+}
+
+/* client logos: small, in brand colours, lots of air, open to the sky behind; hover lights the cell */
+.marquee-wrap { background: transparent; border-color: var(--line); }
+.logo-cell { width: clamp(200px, 20.4vw, 405px); height: clamp(112px, 10vw, 200px); grid-template: 100% / 100%; border-color: var(--line); }
+.logo-cell img { grid-area: 1 / 1; height: var(--h); width: auto; max-width: 64%; object-fit: contain; min-height: 0; transition: opacity .4s ease, transform .6s var(--ease-out); }
+.logo-cell .logo-hover { opacity: 0; }
+@media (hover: hover) {
+  .logo-cell:hover .logo-rest { opacity: 0; }
+  .logo-cell:hover .logo-hover { opacity: 1; }
+  .logo-cell:hover img { transform: scale(1.06); }
+}
+@media (hover: none) { .logo-cell:hover { background: none; } }

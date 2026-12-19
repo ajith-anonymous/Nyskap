@@ -1,0 +1,143 @@
+/* =========================================================
+   NYSKAP — deep space behind the whole page
+   One fixed starfield + soft aurora glow that the content scrolls
+   over, so every section after the hero sits in the same sky.
+   - three star layers drift with scroll at different speeds (parallax)
+   - stars twinkle; now and then a shooting star crosses
+   - the aurora glow shifts tint section by section
+   ========================================================= */
+(() => {
+  const cv = document.getElementById('space');
+  const glow = document.getElementById('spaceGlow');
+  if (!cv) return;
+  const ctx = cv.getContext('2d');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const hero = document.getElementById('hero');
+
+  let W = 0, H = 0, dpr = 1, layers = [];
+  const LAYERS = [
+    { speed: 0.04, size: [0.4, 0.9], alpha: [0.25, 0.55], density: 1 / 2600 },   // far dust
+    { speed: 0.10, size: [0.7, 1.3], alpha: [0.35, 0.8], density: 1 / 9000 },     // mid stars
+    { speed: 0.22, size: [1.1, 1.9], alpha: [0.55, 1], density: 1 / 42000 },      // near, brightest
+  ];
+  const rnd = (a, b) => a + Math.random() * (b - a);
+  // a few stars are tinted like the aurora / cold blue, the rest white
+  const TINTS = ['255,255,255', '255,255,255', '255,255,255', '200,255,232', '190,215,255'];
+
+  function build() {
+    const phone = innerWidth < 701;
+    dpr = Math.min(devicePixelRatio || 1, phone ? 1.5 : 2);
+    W = innerWidth; H = innerHeight;
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    cv.style.width = W + 'px'; cv.style.height = H + 'px';
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const area = W * H * (phone ? 0.75 : 1);
+    layers = LAYERS.map(L => ({
+      ...L,
+      stars: Array.from({ length: Math.round(area * L.density) }, () => ({
+        x: Math.random() * W, y: Math.random() * H,
+        r: rnd(L.size[0], L.size[1]), a: rnd(L.alpha[0], L.alpha[1]),
+        tw: rnd(0.6, 2.2), ph: Math.random() * 6.28,
+        c: TINTS[(Math.random() * TINTS.length) | 0],
+      })),
+    }));
+  }
+
+  // shooting stars
+  let shots = [], nextShot = performance.now() + rnd(2500, 5000);
+  function spawnShot(now) {
+    const fromLeft = Math.random() < 0.5;
+    const ang = (fromLeft ? 1 : -1) * rnd(0.18, 0.42);          // shallow diagonal
+    const speed = rnd(0.9, 1.4) * Math.max(W, 700) / 1000;      // px per ms
+    shots.push({
+      x: fromLeft ? rnd(-0.05, 0.45) * W : rnd(0.55, 1.05) * W,
+      y: rnd(0.04, 0.45) * H,
+      vx: Math.cos(ang) * speed * (fromLeft ? 1 : -1),
+      vy: Math.abs(Math.sin(ang)) * speed,
+      len: rnd(120, 220), born: now, life: rnd(900, 1400),
+    });
+    nextShot = now + rnd(5000, 11000);
+  }
+
+  // section-by-section aurora tint (h,s,l of the two glow blobs)
+  const TONES = {
+    work: ['152,68%,52%', '186,60%,45%'],
+    services: ['170,70%,48%', '205,65%,52%'],
+    cases: ['152,68%,52%', '262,45%,58%'],
+    voices: ['190,65%,50%', '152,60%,50%'],
+    faq: ['205,60%,55%', '170,65%,48%'],
+    contact: ['152,72%,52%', '186,62%,48%'],
+    footer: ['152,70%,50%', '205,55%,50%'],
+  };
+  const sections = Object.keys(TONES).map(id => document.getElementById(id)).filter(Boolean);
+  let tone = '', skyIn = 0;
+  function updateTone() {
+    if (!glow) return;
+    const mid = scrollY + innerHeight * 0.5;
+    let cur = 'work';
+    for (const s of sections) if (s.offsetTop <= mid) cur = s.id;
+    if (cur !== tone) {
+      tone = cur;
+      glow.style.setProperty('--g1', `hsla(${TONES[cur][0]},.22)`);
+      glow.style.setProperty('--g2', `hsla(${TONES[cur][1]},.16)`);
+    }
+    // fade the whole sky in as the hero (which has its own sky) scrolls away
+    const hh = hero ? hero.offsetHeight : innerHeight;
+    const k = Math.min(1, Math.max(0, (scrollY - hh * 0.35) / (hh * 0.5)));
+    if (Math.abs(k - skyIn) > 0.001 || (k === 0) !== (skyIn === 0)) document.documentElement.style.setProperty('--space-in', k.toFixed(3));
+    skyIn = k;
+  }
+
+  let last = performance.now(), running = true;
+  function frame(now) {
+    const dt = Math.min(64, now - last); last = now;
+    updateTone();
+    if (skyIn > 0.001) draw(now, dt);
+    if (running) requestAnimationFrame(frame);
+  }
+
+  function draw(now, dt) {
+    ctx.clearRect(0, 0, W, H);
+    const t = now / 1000;
+    for (const L of layers) {
+      const off = (scrollY * L.speed) % H;
+      for (const s of L.stars) {
+        let y = s.y - off; if (y < 0) y += H;
+        const tw = reduced ? 1 : 0.65 + 0.35 * Math.sin(t * s.tw + s.ph);
+        ctx.globalAlpha = s.a * tw;
+        ctx.fillStyle = `rgb(${s.c})`;
+        ctx.beginPath(); ctx.arc(s.x, y, s.r, 0, 6.283); ctx.fill();
+        if (s.r > 1.5) {                                      // soft halo on the brightest
+          ctx.globalAlpha = s.a * tw * 0.18;
+          ctx.beginPath(); ctx.arc(s.x, y, s.r * 3.2, 0, 6.283); ctx.fill();
+        }
+      }
+    }
+    ctx.globalAlpha = 1;
+    if (reduced) return;
+    if (now > nextShot) spawnShot(now);
+    shots = shots.filter(sh => {
+      const age = now - sh.born; if (age > sh.life) return false;
+      sh.x += sh.vx * dt; sh.y += sh.vy * dt;
+      const p = age / sh.life, fade = p < 0.15 ? p / 0.15 : 1 - (p - 0.15) / 0.85;
+      const n = Math.hypot(sh.vx, sh.vy), tx = sh.x - (sh.vx / n) * sh.len, ty = sh.y - (sh.vy / n) * sh.len;
+      const g = ctx.createLinearGradient(sh.x, sh.y, tx, ty);
+      g.addColorStop(0, `rgba(255,255,255,${0.9 * fade})`);
+      g.addColorStop(0.3, `rgba(200,255,232,${0.35 * fade})`);
+      g.addColorStop(1, 'rgba(200,255,232,0)');
+      ctx.strokeStyle = g; ctx.lineWidth = 1.4; ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.moveTo(sh.x, sh.y); ctx.lineTo(tx, ty); ctx.stroke();
+      ctx.globalAlpha = fade; ctx.fillStyle = '#fff';
+      ctx.beginPath(); ctx.arc(sh.x, sh.y, 1.6, 0, 6.283); ctx.fill(); ctx.globalAlpha = 1;
+      return true;
+    });
+  }
+
+  build();
+  let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(build, 150); });
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) running = false;
+    else if (!running) { running = true; last = performance.now(); requestAnimationFrame(frame); }
+  });
+  requestAnimationFrame(frame);
+})();
