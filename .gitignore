@@ -1,4 +1,10 @@
 .DS_Store
 Thumbs.db
 node_modules/
+.env
+.env.*
+!.env.example
+.firebase/
 .claude/settings.local.json
+# Films live on Firebase Hosting; keep the originals in assets/video on your computer
+assets/video/*.mp4

@@ -8,7 +8,7 @@
 
   /* ---------------- CLIENTS: logo marquee ---------------- */
   const logoRun = named => D.logos.map(l => {
-    const img = (suffix, cls, alt) => `<img class="${cls}" src="assets/img/clients/${l.file}${suffix}.webp" width="${l.w}" height="${l.hpx}" alt="${alt}" draggable="false">`;
+    const img = (suffix, cls, alt) => `<img class="${cls}" src="${D.media}img/clients/${l.file}${suffix}.webp" width="${l.w}" height="${l.hpx}" alt="${alt}" draggable="false">`;
     return `<div class="logo-cell" style="--h:${l.h}%"${named ? '' : ' aria-hidden="true"'}>${l.dark ? img('-dark', 'logo-rest', named ? l.name : '') + img('', 'logo-hover', '') : img('', '', named ? l.name : '')}</div>`;
   }).join('');
   // two runs per group, so the strip stays full on very wide screens
@@ -25,11 +25,11 @@
         <span class="case__title">${c.title}<span class="case__result">${c.result}</span></span>
         <span class="case__cat">${c.cat}</span>
         <span class="case__arrow">→</span>
-        <img class="case__thumb" src="${c.img}" alt="" loading="lazy">
+        <img class="case__thumb" src="${D.media}${c.img}" alt="" loading="lazy">
       </a>
     </li>`).join('');
   const preview = $('#casesPreview'), pInner = $('#casesPreviewInner');
-  pInner.innerHTML = D.cases.map((c, i) => `<img src="${c.img}" alt="" data-i="${i}" loading="lazy" style="clip-path:inset(100% 0 0 0)">`).join('');
+  pInner.innerHTML = D.cases.map((c, i) => `<img src="${D.media}${c.img}" alt="" data-i="${i}" loading="lazy" style="clip-path:inset(100% 0 0 0)">`).join('');
   const imgs = [...pInner.querySelectorAll('img')];
   let pv = { x: innerWidth / 2, y: innerHeight / 2, tx: 0, ty: 0, s: 0, ts: 0, rot: 0 }, curCase = -1, z = 1;
   list.addEventListener('pointermove', e => { pv.tx = e.clientX; pv.ty = e.clientY; });

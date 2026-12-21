@@ -12,7 +12,7 @@
   grid.innerHTML = C.map((c, i) => `
     <li class="cx__card" id="${c.id}">
       <button type="button" data-i="${i}" data-cursor="Watch" aria-label="Watch ${c.client}: ${c.title}">
-        <span class="cx__media"><video src="assets/video/${c.id}.mp4" poster="assets/video/${c.id}.jpg" width="1280" height="960" muted loop playsinline preload="none"></video></span>
+        <span class="cx__media"><video src="${D.media}video/${c.id}.mp4" poster="${D.media}video/${c.id}.jpg" width="1280" height="960" muted loop playsinline preload="none"></video></span>
         <span class="cx__top"><span class="cx__client">${c.client}</span><span class="cx__result">${c.result}</span></span>
         <span class="cx__title">${c.title}</span>
         <span class="cx__cat">${c.cat}</span>
@@ -33,7 +33,9 @@
   function show(i) {
     at = (i + C.length) % C.length;
     const c = C[at];
-    big.poster = `assets/video/${c.id}.jpg`; big.src = `assets/video/${c.id}.mp4`;
+    const f = c.id + (c.full ? '-full' : '');                                         // real films: 16:9, with sound, played once
+    film.classList.toggle('film--wide', !!c.full); big.loop = !c.full; big.muted = !c.full;
+    big.poster = `${D.media}video/${f}.jpg`; big.src = `${D.media}video/${f}.mp4`;
     $('filmClient').textContent = c.client; $('filmTitle').textContent = c.title; $('filmMeta').textContent = `${c.cat} · ${c.result}`;
     if (!film.open) { film.showModal(); if (window.__lenis) window.__lenis.stop(); }
     run(); if (!still) play(big);

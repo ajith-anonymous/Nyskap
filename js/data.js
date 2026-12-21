@@ -3,6 +3,11 @@
    and logos for real ones before launch.
    ========================================================= */
 window.NYSKAP = {
+  // Where logos and videos load from. This is the assets/ folder on Firebase Hosting; after changing a file there run
+  //   npx firebase-tools deploy --only hosting --project nyskap-a276a
+  // Use 'assets/' to load them from this folder instead (the claude.ai v3 page needs that: it blocks other sites).
+  media: 'https://nyskap-a276a.web.app/',
+
   // Client logos: assets/img/clients/<file>.webp in brand colours. dark: true = has a
   // <file>-dark.webp, used at rest because the original is too dark to read on the night background.
   // h = height as a share of the cell, tuned by eye so all logos look equally heavy.
@@ -15,6 +20,7 @@ window.NYSKAP = {
     { name: 'Twinklestar Gold & Diamonds', file: 'twinklestar', w: 642, hpx: 617, h: 58 },
     { name: 'Reinc Capital', file: 'reinc-capital', w: 1430, hpx: 400, h: 33, dark: true },
     { name: 'A Solutions — Automate the solutions', file: 'asolutions', w: 1024, hpx: 356, h: 34, dark: true },
+    { name: 'Avira Stays', file: 'avira-stays', w: 987, hpx: 620, h: 62, dark: true },
   ],
 
   services: [
@@ -71,14 +77,15 @@ window.NYSKAP = {
   ],
 
   // Case films: assets/video/<id>.mp4 (4:3, muted loop) with <id>.jpg as the still. To use real footage,
-  // replace the two files. Clear casesNote once these are real projects; it is the small line on cases.html.
-  casesNote: 'Sample projects. Client films are on the way.',
+  // replace the two files. `full: true` means there is also <id>-full.mp4, a 16:9 film with sound,
+  // which plays when the card is opened. Clear casesNote once these are real projects; it is the small line on cases.html.
+  casesNote: '',
   cases: [
-    { id: 'orbitly', client: 'Orbitly', title: 'A storefront rebuilt for speed and story', cat: 'Website · Shopify', result: '+142% conversion', img: 'assets/img/case-orbitly.svg' },
-    { id: 'kosmo', client: 'Kosmo', title: 'Booking SaaS from napkin to 4k users', cat: 'SaaS · Product', result: '0 → 4,000 users', img: 'assets/img/case-kosmo.svg' },
-    { id: 'halcyon', client: 'Halcyon', title: 'One CRM to replace eleven spreadsheets', cat: 'CRM · Automation', result: '−18 hrs / week', img: 'assets/img/case-halcyon.svg' },
-    { id: 'meteora', client: 'Meteora', title: 'Paid social that pays for itself', cat: 'Ads · Creative', result: '4.6× ROAS', img: 'assets/img/case-meteora.svg' },
-    { id: 'veda', client: 'Veda', title: 'AI support agent answering 70% of tickets', cat: 'AI Automation', result: '70% auto-resolved', img: 'assets/img/case-veda.svg' },
+    { id: 'autosolutions', client: 'Auto Solutions', title: 'A 3D story that moves as you scroll', cat: 'Website · 3D', result: 'Live website', img: 'video/autosolutions.jpg', full: true },
+    { id: 'avirastays', client: 'Avira Stays', title: 'A farmhouse booking that starts on the first screen', cat: 'Website · Hospitality', result: 'Live website', img: 'video/avirastays.jpg', full: true },
+    { id: 'surya', client: 'Surya Gold & Diamonds', title: 'A jewellery house with its own private gallery', cat: 'Website · Jewellery', result: 'Live website', img: 'video/surya.jpg', full: true },
+    { id: 'smartindia', client: 'Smart India Realtors', title: 'Homes, prices and enquiries in one clear path', cat: 'Website · Real estate', result: 'Live website', img: 'video/smartindia.jpg', full: true },
+    { id: 'twinklestar', client: 'Twinklestar', title: 'Gold, diamonds and silver, shown with care', cat: 'Website · Jewellery', result: 'Live website', img: 'video/twinklestar.jpg', full: true },
   ],
 
   // Placeholder testimonials — replace with real, approved client quotes.
