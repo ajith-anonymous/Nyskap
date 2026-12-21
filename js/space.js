@@ -61,7 +61,8 @@
 
   // section-by-section aurora tint (h,s,l of the two glow blobs)
   const TONES = {
-    work: ['152,68%,52%', '186,60%,45%'],
+    clients: ['152,68%,52%', '186,60%,45%'],
+    why: ['160,72%,50%', '152,60%,46%'],
     services: ['170,70%,48%', '205,65%,52%'],
     cases: ['152,68%,52%', '262,45%,58%'],
     voices: ['190,65%,50%', '152,60%,50%'],
@@ -74,7 +75,7 @@
   function updateTone() {
     if (!glow) return;
     const mid = scrollY + innerHeight * 0.5;
-    let cur = 'work';
+    let cur = 'clients';
     for (const s of sections) if (s.offsetTop <= mid) cur = s.id;
     if (cur !== tone) {
       tone = cur;
@@ -83,7 +84,7 @@
     }
     // the hero dissolves at its bottom edge, so the shared sky must be there as soon as scrolling starts
     const hh = hero ? hero.offsetHeight : innerHeight;
-    const k = Math.min(1, Math.max(0, scrollY / (hh * 0.22)));
+    const k = hero ? Math.min(1, Math.max(0, scrollY / (hh * 0.22))) : 1;
     if (Math.abs(k - skyIn) > 0.001 || (k === 0) !== (skyIn === 0)) document.documentElement.style.setProperty('--space-in', k.toFixed(3));
     skyIn = k;
   }

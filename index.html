@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Nyskap — Interactive &amp; Growth Studio</title>
-  <meta name="claude:search" content="A dark, cinematic one-page website for a digital studio that builds websites, SaaS, CRMs, AI automations and ads. Opens with a handwritten signature loader, then a full-screen animated hero, scrolling client logos, a horizontal services track, case studies, a testimonial card deck, FAQs and a contact form. Space and night-sky themed agency portfolio." />
+  <meta name="claude:search" content="A dark, cinematic website for a digital studio that builds websites, SaaS, CRMs, AI automations and ads. Opens with a handwritten signature loader and a full-screen animated hero, then client logos, a broken bridge that joins up on scroll, services with 3D objects, case studies, a testimonial card deck, FAQs and a contact form. Links to a page explaining each service and a page of case study films." />
   <meta name="description" content="Nyskap is a studio building websites, SaaS, CRMs, AI automations and ads that move brands forward." />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%230a0b0c%22/%3E%3Ccircle cx=%2232%22 cy=%2232%22 r=%229%22 fill=%22%23ecece7%22/%3E%3Cellipse cx=%2232%22 cy=%2232%22 rx=%2226%22 ry=%229%22 fill=%22none%22 stroke=%22%23ecece7%22 stroke-width=%223%22 transform=%22rotate(-28 32 32)%22/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -119,12 +119,11 @@
   <div class="menu" id="menu" aria-label="Site menu" inert>
     <div class="menu__glow" aria-hidden="true"></div>
     <nav class="menu__links">
-      <a href="#work" class="menu__link"><span class="menu__num">01</span><span class="menu__txt" data-text="Work">Work</span></a>
-      <a href="#services" class="menu__link"><span class="menu__num">02</span><span class="menu__txt" data-text="Services">Services</span></a>
-      <a href="#cases" class="menu__link"><span class="menu__num">03</span><span class="menu__txt" data-text="Cases">Cases</span></a>
-      <a href="#voices" class="menu__link"><span class="menu__num">04</span><span class="menu__txt" data-text="Voices">Voices</span></a>
-      <a href="#faq" class="menu__link"><span class="menu__num">05</span><span class="menu__txt" data-text="FAQ">FAQ</span></a>
-      <a href="#contact" class="menu__link"><span class="menu__num">06</span><span class="menu__txt" data-text="Contact">Contact</span></a>
+      <a href="#services" class="menu__link"><span class="menu__num">01</span><span class="menu__txt" data-text="Services">Services</span></a>
+      <a href="#cases" class="menu__link"><span class="menu__num">02</span><span class="menu__txt" data-text="Cases">Cases</span></a>
+      <a href="#voices" class="menu__link"><span class="menu__num">03</span><span class="menu__txt" data-text="Voices">Voices</span></a>
+      <a href="#faq" class="menu__link"><span class="menu__num">04</span><span class="menu__txt" data-text="FAQ">FAQ</span></a>
+      <a href="#contact" class="menu__link"><span class="menu__num">05</span><span class="menu__txt" data-text="Contact">Contact</span></a>
     </nav>
     <div class="menu__aside mono-up">
       <p>We build systems<br>that grow you.</p>
@@ -152,7 +151,7 @@
     <!-- =========================================================
          PHASE 3 — WORK
          ========================================================= -->
-    <section class="work section" id="work">
+    <section class="work clients section" id="clients">
       <div class="section__head">
         <p class="label">/02 &nbsp;Good work. Great orbits.</p>
         <p class="label label--mute hide-sm">D2C · SaaS · Fintech · Wellness · Retail</p>
@@ -164,37 +163,41 @@
           <div class="marquee__group" aria-hidden="true" id="logoGroupClone"></div>
         </div>
       </div>
+    </section>
 
-      <div class="work__intro">
-        <h2 class="display reveal">Selected work, <em>launched</em><br>into the wild</h2>
-        <p class="body-lg reveal">A few recent missions — brand sites, platforms and automation stacks built to pull customers in like gravity.</p>
+    <!-- WHY NYSKAP: a broken bridge joins up behind the quote (js/why.js) -->
+    <section class="why" id="why" aria-labelledby="whyText">
+      <div class="why__stage">
+        <canvas class="why__gl" id="whyGl" aria-hidden="true"></canvas>
+        <div class="why__copy">
+          <p class="label">Why Nyskap</p>
+          <div>
+            <h2 class="why__text" id="whyText">Your ads, website and sales tools drift in separate orbits. We pull them into <em>one system.</em></h2>
+            <p class="why__body">Leads arrive and nobody follows up. The site looks good but doesn't sell. The numbers never agree. We design, build and connect every piece, so growth stops leaking out between them.</p>
+          </div>
+        </div>
       </div>
-
-      <div class="work__grid" id="workGrid"></div>
     </section>
 
     <!-- SERVICES -->
     <section class="services" id="services">
-      <div class="services__statement section">
-        <p class="label">/03 &nbsp;Services</p>
-        <h2 class="statement reveal">
-          Nyskap turns ideas into systems that orbit your customers and <em>compound growth.</em> We partner with founders and brands on ads, AI automations, websites, CRMs and SaaS — bringing strategy, design and engineering together to shape how they <em>launch, scale and perform.</em>
-        </h2>
+      <!-- pinned: the list lights up row by row, the card beside it follows (js/services.js) -->
+      <div class="svcs" id="svcs">
+        <div class="svcs__stage">
+          <div class="svcs__left">
+            <div class="svcs__head">
+              <p class="label">/03 &nbsp;Services</p>
+              <h2 class="svcs__title">What we <em>launch</em></h2>
+            </div>
+            <div class="svcs__list" id="svcList"></div>
+          </div>
+          <div class="svcs__show" id="svcShow"><canvas class="svcs__gl" id="svcGl" aria-hidden="true"></canvas></div>
+          <div class="svcs__bars" id="svcBars" aria-hidden="true"></div>
+        </div>
       </div>
-
-      <div class="services__pin" id="servicesPin">
-        <div class="services__bar">
-          <p class="label">What we launch</p>
-          <p class="label label--mute"><span id="svcIdx">01</span> / 05</p>
-        </div>
-        <div class="services__track" id="servicesTrack">
-          <svg class="services__orbit" id="svcOrbit" preserveAspectRatio="none">
-            <path id="svcPath" d="" fill="none" />
-            <path id="svcPathLit" d="" fill="none" />
-          </svg>
-          <span class="services__comet" id="svcComet"></span>
-        </div>
-        <div class="services__progress"><span id="svcProgress"></span></div>
+      <div class="more">
+        <p class="more__text">What each service includes, how we work and how long it takes.</p>
+        <a class="btn-launch" href="services.html"><span>View more</span><span class="btn-launch__icon" aria-hidden="true">↗</span></a>
       </div>
     </section>
 
@@ -202,10 +205,14 @@
     <section class="cases section" id="cases">
       <div class="section__head">
         <p class="label">/04 &nbsp;Case studies</p>
-        <p class="label label--mute"><span class="only-hover">Hover to preview</span><span class="only-touch">Tap to enquire</span></p>
+        <p class="label label--mute"><span class="only-hover">Hover to preview</span><span class="only-touch">Tap to view</span></p>
       </div>
       <h2 class="display reveal">Missions <em>logged</em></h2>
       <ul class="cases__list" id="casesList"></ul>
+      <div class="more">
+        <p class="more__text">Every project, with a short film of each one.</p>
+        <a class="btn-launch" href="cases.html"><span>View more case studies</span><span class="btn-launch__icon" aria-hidden="true">↗</span></a>
+      </div>
       <div class="cases__preview" id="casesPreview"><div class="cases__preview-inner" id="casesPreviewInner"></div></div>
     </section>
 
@@ -293,7 +300,7 @@
         <p class="body-lg footer__lead">Websites, SaaS, CRMs, AI automations &amp; ads — engineered to compound.</p>
       </div>
       <div class="footer__cols mono-up">
-        <div><p class="label--mute">Explore</p><a href="#work" data-scramble>Work</a><a href="#services" data-scramble>Services</a><a href="#cases" data-scramble>Cases</a><a href="#faq" data-scramble>FAQ</a></div>
+        <div><p class="label--mute">Explore</p><a href="#services" data-scramble>Services</a><a href="#cases" data-scramble>Cases</a><a href="#faq" data-scramble>FAQ</a></div>
         <div><p class="label--mute">Social</p><a href="#" data-scramble>Instagram</a><a href="#" data-scramble>LinkedIn</a><a href="#" data-scramble>Behance</a><a href="#" data-scramble>X / Twitter</a></div>
         <div><p class="label--mute">Contact</p><a href="mailto:hello@nyskap.studio" data-scramble>hello@nyskap.studio</a><a href="#contact" data-scramble>Start a project</a></div>
       </div>
@@ -317,7 +324,10 @@
   <script src="js/hero.js"></script>
   <script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/" } }</script>
   <script type="module" src="js/rocks.js"></script>
+  <script type="module" src="js/why.js"></script>
+  <script type="module" src="js/services.js"></script>
   <script src="js/sections.js"></script>
+  <script src="js/footer.js"></script>
   <script src="js/main.js"></script>
   <script src="js/space.js"></script>
 </body>

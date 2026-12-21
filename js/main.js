@@ -28,7 +28,6 @@
 
   /* ---------- on loader finished ---------- */
   function start() {
-    window.NyskapSections && NyskapSections.initServicesScroll();
     hasGSAP && ScrollTrigger.refresh();
     heroIntro();
   }
@@ -64,12 +63,12 @@
   const esc = c => (c === '&' ? '&amp;' : c === '<' ? '&lt;' : c);
   const wait = ms => new Promise(r => setTimeout(r, ms));
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  word.innerHTML = [...word.textContent].map(c => `<span class="ch is-pre">${esc(c)}</span>`).join('');
+  if (hero) word.innerHTML = [...word.textContent].map(c => `<span class="ch is-pre">${esc(c)}</span>`).join('');
   // letters grouped by word so a line never breaks in the middle of one;
   // words inside <em> get the highlight
   const splitWords = (text, hl) => text.split(' ').filter(Boolean)
     .map(w => `<span class="lw${hl ? ' is-hl' : ''}">${[...w].map(c => `<span class="lc is-pre">${esc(c)}</span>`).join('')}</span>`);
-  line.querySelectorAll('.hl').forEach(hl => {
+  if (hero) line.querySelectorAll('.hl').forEach(hl => {
     const parts = [];
     hl.childNodes.forEach(n => parts.push(...splitWords(n.textContent, n.nodeType === 1)));
     hl.innerHTML = parts.join(' ');
@@ -82,12 +81,20 @@
   const LETTER_IN = 620;    // ms one letter takes to settle
 
   async function heroIntro() {
+    if (!hero) {                                       // services.html, cases.html: no intro, just the header
+      navEl.classList.add('is-branded'); revealChrome(); lenis && lenis.start();
+      return;
+    }
     const chs = [...word.querySelectorAll('.ch')];
     const lcs = [...line.querySelectorAll('.lc')];
-    if (reduced) {
+    const target = window.__nyskapDirect && location.hash.length > 1 && document.getElementById(location.hash.slice(1));
+    if (reduced || window.__nyskapDirect) {
       navEl.classList.add('is-branded'); word.parentElement.classList.add('is-gone');
       lcs.forEach(c => c.classList.remove('is-pre')); sub.classList.add('is-in'); revealChrome();
-      lenis && lenis.start(); return;
+      lenis && lenis.start();
+      if (target) lenis ? lenis.scrollTo(target, { immediate: true, force: true }) : target.scrollIntoView();
+      if (!reduced) setTimeout(startFlip, HOLD);
+      return;
     }
     // 1 — focus in
     chs.forEach((c, i) => setTimeout(() => c.classList.remove('is-pre'), 150 + i * 90));
@@ -278,7 +285,7 @@
 
   /* ---------- nav condenses after the hero ---------- */
   const nav = document.getElementById('nav');
-  const onScroll = () => nav.classList.toggle('is-condensed', scrollY > innerHeight * .5);
+  const onScroll = () => nav.classList.toggle('is-condensed', scrollY > (hero ? innerHeight * .5 : 24));
   addEventListener('scroll', onScroll, { passive: true }); onScroll();
 
   /* ---------- local time in footer ---------- */

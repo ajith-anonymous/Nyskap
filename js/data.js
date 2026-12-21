@@ -14,49 +14,71 @@ window.NYSKAP = {
     { name: 'Ma Chilli Patnam', file: 'ma-chilli-patnam', w: 679, hpx: 628, h: 52, dark: true },
     { name: 'Twinklestar Gold & Diamonds', file: 'twinklestar', w: 642, hpx: 617, h: 58 },
     { name: 'Reinc Capital', file: 'reinc-capital', w: 1430, hpx: 400, h: 33, dark: true },
-  ],
-
-  work: [
-    { title: 'Orbitly — D2C storefront', tag: 'Website', meta: 'Shopify · 2026', img: 'assets/img/work-orbitly.svg' },
-    { title: 'Kosmo — Booking SaaS', tag: 'SaaS', meta: 'Product · 2026', img: 'assets/img/work-kosmo.svg' },
-    { title: 'Halcyon — Sales CRM', tag: 'CRM', meta: 'Platform · 2025', img: 'assets/img/work-halcyon.svg' },
-    { title: 'Meteora — Paid growth', tag: 'Ads', meta: 'Meta · Google · 2025', img: 'assets/img/work-meteora.svg' },
+    { name: 'A Solutions — Automate the solutions', file: 'asolutions', w: 1024, hpx: 356, h: 34, dark: true },
   ],
 
   services: [
     {
       name: 'Ads', desc: 'Performance campaigns across Meta, Google and YouTube — creative, targeting and tracking tuned to profitable growth.',
       tags: ['Meta', 'Google', 'Creatives', 'Analytics'],
-      icon: '<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2"><circle cx="32" cy="32" r="26"/><circle cx="32" cy="32" r="16"/><circle cx="32" cy="32" r="5" fill="currentColor"/></svg>'
+      icon: '<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 25v14h9l25 12V13L17 25z"/><path d="M18 39l4 14h7l-4-10.5"/><path d="M49 25a10 10 0 0 1 0 14M54 18a20 20 0 0 1 0 28"/></svg>',
+      // services.html
+      id: 'ads', lead: 'We put your offer in front of people who are ready to buy, then keep improving the ads until the numbers make sense.',
+      get: ['Campaigns on Meta, Google and YouTube', 'Ad videos, images and copy made for you', 'Tracking that shows which ad brought which sale', 'A plain monthly report: spent, earned, next'],
+      steps: [['Look', 'We study your offer, your audience and what you have already tried.'], ['Launch', 'Several creatives go live on small budgets, side by side.'], ['Scale', 'Budget moves to the winners. The rest are switched off.']],
+      fit: 'Brands with a working offer that want more buyers, not just more clicks.', time: 'Live within a week of kickoff', tools: 'Meta Ads, Google Ads, YouTube, GA4',
     },
     {
       name: 'AI Automations', desc: 'Agents and workflows that take the busywork — lead routing, support, reporting and ops on autopilot.',
       tags: ['Agents', 'Workflows', 'LLMs', 'Integrations'],
-      icon: '<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2"><circle cx="32" cy="32" r="6" fill="currentColor"/><ellipse cx="32" cy="32" rx="28" ry="10"/><ellipse cx="32" cy="32" rx="28" ry="10" transform="rotate(60 32 32)"/><ellipse cx="32" cy="32" rx="28" ry="10" transform="rotate(120 32 32)"/></svg>'
+      icon: '<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="12" y="20" width="40" height="30" rx="8"/><circle cx="24" cy="33" r="3" fill="currentColor"/><circle cx="40" cy="33" r="3" fill="currentColor"/><path d="M26 42h12M32 20v-7M6 31v9M58 31v9"/><circle cx="32" cy="10" r="3"/></svg>',
+      // services.html
+      id: 'ai-automations', lead: 'We hand the repeat work to software: replying to enquiries, sorting leads, chasing invoices, building reports. Your team keeps the work that needs a person.',
+      get: ['An assistant that answers common questions day and night', 'Leads sorted and sent to the right person', 'Reports and reminders that arrive on their own', 'A clear handover to a human when one is needed'],
+      steps: [['Map', 'We write down the tasks that eat your week and pick the best one to start with.'], ['Build', 'We connect your tools and test the automation on real examples.'], ['Watch', 'We check what it does, fix the odd cases, then add the next task.']],
+      fit: 'Teams that answer the same messages and copy the same data every day.', time: 'First automation within a week of kickoff', tools: 'WhatsApp, email, Slack, Notion, your CRM',
     },
     {
       name: 'Websites', desc: 'Fast, cinematic marketing sites and stores that turn visits into revenue — designed, built and shipped.',
       tags: ['Design', 'Webflow', 'Next.js', 'Shopify'],
-      icon: '<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="12" width="52" height="40" rx="4"/><path d="M6 22h52"/><circle cx="12" cy="17" r="1.6" fill="currentColor"/><circle cx="18" cy="17" r="1.6" fill="currentColor"/></svg>'
+      icon: '<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M58 30V16a4 4 0 0 0-4-4H10a4 4 0 0 0-4 4v32a4 4 0 0 0 4 4h20M6 22h52"/><circle cx="12" cy="17" r="1.2" fill="currentColor"/><circle cx="18" cy="17" r="1.2" fill="currentColor"/><path d="M36 32l22 8-9 4-4 10z"/></svg>',
+      // services.html
+      id: 'websites', lead: 'We design and build sites that load fast, look like nobody else and lead people to one clear action: buy, book or get in touch.',
+      get: ['Design made for your brand, not a template', 'Copy and page structure that lead to an action', 'A build that is quick on every phone', 'An editor your team can use without us'],
+      steps: [['Plan', 'We agree on who the site is for and what it must make them do.'], ['Design', 'You see real pages early and shape them with us.'], ['Build', 'We develop, test, launch and hand over the keys.']],
+      fit: 'Businesses whose site looks dated, loads slowly or brings no enquiries.', time: '4–8 weeks for most sites', tools: 'Shopify, Webflow, Next.js',
     },
     {
       name: 'CRMs', desc: 'Pipelines your team actually uses — custom CRM setups and integrations that keep every lead in orbit.',
       tags: ['HubSpot', 'Custom', 'Pipelines', 'Data'],
-      icon: '<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2"><circle cx="32" cy="14" r="7"/><circle cx="14" cy="48" r="7"/><circle cx="50" cy="48" r="7"/><path d="M28 20 17 42M36 20l11 22M21 48h22"/></svg>'
+      icon: '<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="22" r="8"/><path d="M17 52c0-9 6-15 15-15s15 6 15 15z"/><circle cx="12" cy="28" r="5"/><circle cx="52" cy="28" r="5"/><path d="M4 47c0-6 3-9 8-9M60 47c0-6-3-9-8-9"/></svg>',
+      // services.html
+      id: 'crms', lead: 'A CRM is the one place where every lead, chat and deal lives. We set it up around how you already sell, so nothing gets lost and people actually use it.',
+      get: ['A sales pipeline that matches your real steps', 'Old spreadsheets cleaned up and moved in', 'Follow-ups that go out without anyone remembering', 'Training, so the whole team starts together'],
+      steps: [['Listen', 'We sit with the people who sell and note how a deal really moves.'], ['Set up', 'We build the pipeline, bring in your data and connect your forms and inbox.'], ['Settle in', 'We train the team and adjust it over the first weeks.']],
+      fit: 'Teams running sales from spreadsheets, chats and memory.', time: '8–16 weeks for a custom CRM', tools: 'HubSpot, custom builds, forms, WhatsApp',
     },
     {
       name: 'SaaS', desc: 'From zero to launch — product design, architecture and engineering for subscription products that scale.',
       tags: ['Product', 'MVP', 'Dashboards', 'Billing'],
-      icon: '<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2"><path d="M32 6 54 18v28L32 58 10 46V18z"/><path d="M10 18l22 12 22-12M32 30v28"/></svg>'
+      icon: '<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 50a12 12 0 0 1-1-24 16 16 0 0 1 31 2 11 11 0 0 1-1 22z"/><path d="M32 43V30M26 35l6-6 6 6"/></svg>',
+      // services.html
+      id: 'saas', lead: 'You have a product idea. We turn it into software people can sign up for, use and pay for, starting with the smallest version worth launching.',
+      get: ['Product design and a clickable prototype', 'A working app with accounts and billing', 'A dashboard to see how people use it', 'A plan for what to build next'],
+      steps: [['Shape', 'We cut the idea down to the one job it must do well.'], ['Prototype', 'You click through it and show it to users before we write code.'], ['Ship', 'We build, launch and keep improving with real feedback.']],
+      fit: 'Founders going from idea to first paying users.', time: '8–16 weeks for a first version', tools: 'Next.js, Stripe, cloud hosting, analytics',
     },
   ],
 
+  // Case films: assets/video/<id>.mp4 (4:3, muted loop) with <id>.jpg as the still. To use real footage,
+  // replace the two files. Clear casesNote once these are real projects; it is the small line on cases.html.
+  casesNote: 'Sample projects. Client films are on the way.',
   cases: [
-    { client: 'Orbitly', title: 'A storefront rebuilt for speed and story', cat: 'Website · Shopify', result: '+142% conversion', img: 'assets/img/case-orbitly.svg' },
-    { client: 'Kosmo', title: 'Booking SaaS from napkin to 4k users', cat: 'SaaS · Product', result: '0 → 4,000 users', img: 'assets/img/case-kosmo.svg' },
-    { client: 'Halcyon', title: 'One CRM to replace eleven spreadsheets', cat: 'CRM · Automation', result: '−18 hrs / week', img: 'assets/img/case-halcyon.svg' },
-    { client: 'Meteora', title: 'Paid social that pays for itself', cat: 'Ads · Creative', result: '4.6× ROAS', img: 'assets/img/case-meteora.svg' },
-    { client: 'Veda', title: 'AI support agent answering 70% of tickets', cat: 'AI Automation', result: '70% auto-resolved', img: 'assets/img/case-veda.svg' },
+    { id: 'orbitly', client: 'Orbitly', title: 'A storefront rebuilt for speed and story', cat: 'Website · Shopify', result: '+142% conversion', img: 'assets/img/case-orbitly.svg' },
+    { id: 'kosmo', client: 'Kosmo', title: 'Booking SaaS from napkin to 4k users', cat: 'SaaS · Product', result: '0 → 4,000 users', img: 'assets/img/case-kosmo.svg' },
+    { id: 'halcyon', client: 'Halcyon', title: 'One CRM to replace eleven spreadsheets', cat: 'CRM · Automation', result: '−18 hrs / week', img: 'assets/img/case-halcyon.svg' },
+    { id: 'meteora', client: 'Meteora', title: 'Paid social that pays for itself', cat: 'Ads · Creative', result: '4.6× ROAS', img: 'assets/img/case-meteora.svg' },
+    { id: 'veda', client: 'Veda', title: 'AI support agent answering 70% of tickets', cat: 'AI Automation', result: '70% auto-resolved', img: 'assets/img/case-veda.svg' },
   ],
 
   // Placeholder testimonials — replace with real, approved client quotes.

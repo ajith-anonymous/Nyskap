@@ -145,8 +145,12 @@
     window.dispatchEvent(new CustomEvent('nyskap:loaded'));
   }
 
+  // coming back from another page, or straight to a section: no loader, no intro
+  const nav = performance.getEntriesByType('navigation')[0];
+  window.__nyskapDirect = location.hash.length > 1 || !!(nav && nav.type === 'back_forward');
+
   async function play() {
-    if (params.has('skip')) { finish(); return; }
+    if (params.has('skip') || window.__nyskapDirect) { finish(); return; }
     await wait(350);
     await runDraw();
     // star pops in after the signature
