@@ -7,19 +7,36 @@
    star expands to reveal the site.
    ========================================================= */
 (function () {
+  // coming back from another page, straight to a section, or less motion asked for: no loader, no intro.
+  // Within one visit it plays once (a refresh plays it again).
+  const params = new URLSearchParams(location.search);
+  const nav = performance.getEntriesByType('navigation')[0], type = nav ? nav.type : '';
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let seen = false; try { seen = !!sessionStorage.nyskapSeen; sessionStorage.nyskapSeen = '1'; } catch { /* private mode: just play it */ }
+  window.__nyskapDirect = location.hash.length > 1 || type === 'back_forward' || reduce || (seen && type !== 'reload');
   const loader = document.getElementById('loader');
+  let starRAF = 0, over = false;
+  function finish() {
+    if (over) return; over = true;
+    loader.remove();
+    cancelAnimationFrame(starRAF);
+    document.body.classList.remove('is-loading');
+    window.__nyskapLoaded = true;
+    window.dispatchEvent(new CustomEvent('nyskap:loaded'));
+  }
+  const fonts = Promise.race([document.fonts ? document.fonts.ready : Promise.resolve(), new Promise(r => setTimeout(r, 1200))]);
+  if (params.has('skip') || window.__nyskapDirect) { fonts.then(finish); loader.style.visibility = 'hidden'; return; }
+
   const num = document.getElementById('loaderNum');
   const svg = document.getElementById('signature');
   const pens = [...svg.querySelectorAll('.sig-pen')];
   const tip = svg.querySelector('.sig-tip');
   const dot = document.getElementById('sigDot');
   const starsCanvas = document.getElementById('loaderStars');
-  const params = new URLSearchParams(location.search);
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* ---------------- starfield ---------------- */
   const ctx = starsCanvas.getContext('2d');
-  let W, H, DPR, stars = [], warp = 0, starRAF, starAlpha = 1;
+  let W, H, DPR, stars = [], warp = 0, starAlpha = 1;
   function resize() {
     DPR = Math.min(devicePixelRatio || 1, 2);
     W = starsCanvas.width = innerWidth * DPR;
@@ -27,7 +44,7 @@
   }
   resize();
   addEventListener('resize', resize);
-  for (let i = 0; i < 520; i++) stars.push(newStar(true));
+  for (let i = 0; i < (innerWidth < 701 ? 260 : 520); i++) stars.push(newStar(true));
   function newStar(rand) {
     return { x: (Math.random() - .5) * 2, y: (Math.random() - .5) * 2, z: rand ? Math.random() : 1, pz: 0, s: Math.random() * .9 + .3 };
   }
@@ -59,29 +76,38 @@
 
   /* ---------------- pen timing model ---------------- */
   const VB_W = 900, VB_H = 380;
-  const STEP = 2.5;              // sampling resolution (svg units)
   const LIFT = 34;               // "cost" of lifting the pen between strokes
+  const SAMPLES = 28;            // points per curve
+  // the strokes are plain cubic curves, so they are measured here directly:
+  // asking the browser for every point (getPointAtLength) froze phones for seconds
+  function flatten(d) {
+    const v = d.match(/-?[\d.]+/g).map(Number), pts = [{ x: v[0], y: v[1] }], len = [0];
+    for (let i = 2; i + 5 < v.length; i += 6) {
+      const a = pts[pts.length - 1], x0 = a.x, y0 = a.y;
+      for (let k = 1; k <= SAMPLES; k++) {
+        const t = k / SAMPLES, u = 1 - t, b0 = u * u * u, b1 = 3 * u * u * t, b2 = 3 * u * t * t, b3 = t * t * t, q = pts[pts.length - 1];
+        const x = b0 * x0 + b1 * v[i] + b2 * v[i + 2] + b3 * v[i + 4], y = b0 * y0 + b1 * v[i + 1] + b2 * v[i + 3] + b3 * v[i + 5];
+        pts.push({ x, y }); len.push(len[len.length - 1] + Math.hypot(x - q.x, y - q.y));
+      }
+    }
+    return { pts, len };
+  }
   const strokes = pens.map(p => {
-    const L = p.getTotalLength();
-    p.style.strokeDasharray = `${L} ${L}`;
+    const { pts, len } = flatten(p.getAttribute('d')), n = pts.length - 1, L = len[n];
+    p.style.strokeDasharray = `${L} ${L + 2}`;
     p.style.strokeDashoffset = L;
-    // sample points & build cost (time) per sample from curvature
-    const n = Math.max(2, Math.ceil(L / STEP));
-    const pts = [];
-    for (let i = 0; i <= n; i++) pts.push(p.getPointAtLength((i / n) * L));
-    const cost = [0];
+    const cost = [0];                                          // time per sample, from curvature
     let prevAng = null;
     for (let i = 1; i <= n; i++) {
-      const a = Math.atan2(pts[i].y - pts[i - 1].y, pts[i].x - pts[i - 1].x);
+      const a = Math.atan2(pts[i].y - pts[i - 1].y, pts[i].x - pts[i - 1].x), t = len[i] / L;
       let turn = 0;
       if (prevAng !== null) { turn = Math.abs(a - prevAng); if (turn > Math.PI) turn = 2 * Math.PI - turn; }
       prevAng = a;
-      const t = i / n;
       // slower at the very start (pen lands) and end (pen lifts)
       const edge = 1 + 1.6 * Math.exp(-t * 14) + 1.2 * Math.exp(-(1 - t) * 14);
-      cost.push(cost[i - 1] + (1 + turn * 9) * edge);
+      cost.push(cost[i - 1] + ((len[i] - len[i - 1]) / 2.5 + turn * 9) * edge);
     }
-    return { p, L, pts, cost, total: cost[n] };
+    return { p, L, pts, len, cost, total: cost[n] };
   });
   const totalCost = strokes.reduce((a, s) => a + s.total, 0) + LIFT * (strokes.length - 1);
 
@@ -95,10 +121,10 @@
       // binary search sample index for cost
       let lo = 0, hi = s.cost.length - 1;
       while (lo < hi) { const mid = (lo + hi) >> 1; if (s.cost[mid] < local) lo = mid + 1; else hi = mid; }
-      const frac = lo / (s.cost.length - 1);
+      const a = Math.max(0, lo - 1), k = lo ? (local - s.cost[a]) / (s.cost[lo] - s.cost[a] || 1) : 0, mix = (p, q) => p + (q - p) * k;
       s.p.style.opacity = 1;
-      s.p.style.strokeDashoffset = s.L * (1 - frac);
-      if (local < s.total) tipPt = s.pts[lo];
+      s.p.style.strokeDashoffset = s.L - mix(s.len[a], s.len[lo]);
+      if (local < s.total) tipPt = { x: mix(s.pts[a].x, s.pts[lo].x), y: mix(s.pts[a].y, s.pts[lo].y) };
       c -= s.total + LIFT;
     }
     if (tipPt) { tip.setAttribute('cx', tipPt.x); tip.setAttribute('cy', tipPt.y); tip.style.opacity = 1; }
@@ -114,12 +140,13 @@
 
   /* ---------------- sequence ---------------- */
   const easeInOutSine = t => -(Math.cos(Math.PI * t) - 1) / 2;
-  const DRAW_MS = reduce ? 600 : 3600;
+  const DRAW_MS = 2800;
   function runDraw() {
     return new Promise(res => {
       const t0 = performance.now();
       (function frame(now) {
-        const t = Math.min(1, (now - t0) / DRAW_MS);
+        if (over) return;
+        const t = Math.min(1, Math.max(0, now - t0) / DRAW_MS);
         const e = easeInOutSine(t);
         drawTo(e);
         num.textContent = String(Math.round(e * 100)).padStart(3, '0');
@@ -130,27 +157,19 @@
   const wait = ms => new Promise(r => setTimeout(r, ms));
   const tween = (ms, fn, ease = t => t) => new Promise(res => {
     const t0 = performance.now();
-    (function f(now) { const t = Math.min(1, (now - t0) / ms); fn(ease(t)); t < 1 ? requestAnimationFrame(f) : res(); })(t0);
+    (function f(now) { if (over) return; const t = Math.min(1, (now - t0) / ms); fn(ease(t)); t < 1 ? requestAnimationFrame(f) : res(); })(t0);
   });
   const backOut = t => { const c1 = 2.6, c3 = c1 + 1; return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2); };
   const expoIn = t => (t === 0 ? 0 : Math.pow(2, 10 * t - 10));
   const expoOut = t => (t === 1 ? 1 : 1 - Math.pow(2, -10 * t));
 
-  function finish() {
-    loader.classList.add('is-done');
-    loader.remove();
-    cancelAnimationFrame(starRAF);
-    document.body.classList.remove('is-loading');
-    window.__nyskapLoaded = true;
-    window.dispatchEvent(new CustomEvent('nyskap:loaded'));
-  }
-
-  // coming back from another page, or straight to a section: no loader, no intro
-  const nav = performance.getEntriesByType('navigation')[0];
-  window.__nyskapDirect = location.hash.length > 1 || !!(nav && nav.type === 'back_forward');
+  // anyone can go straight in: the Skip button, Escape, Enter or a scroll
+  const skip = () => { if (!over) { window.__nyskapDirect = true; finish(); } };
+  document.getElementById('loaderSkip').addEventListener('click', skip);
+  addEventListener('wheel', skip, { once: true, passive: true });
+  addEventListener('keydown', e => { if (e.key === 'Escape') skip(); }, { once: true });
 
   async function play() {
-    if (params.has('skip') || window.__nyskapDirect) { finish(); return; }
     await wait(350);
     await runDraw();
     // star pops in after the signature
@@ -159,7 +178,7 @@
     const sigG = svg.querySelector('.sig-pens');
     // fade counter + signature, warp stars
     await tween(650, t => {
-      num.style.opacity = 1 - t;
+      num.style.opacity = document.getElementById('loaderSkip').style.opacity = 1 - t;
       sigG.style.opacity = 1 - t;
       document.querySelector('.loader__meta').style.opacity = 1 - t;
       warp = expoIn(t);
@@ -183,6 +202,5 @@
     finish();
   }
 
-  // wait for fonts so the page behind is ready, but don't block forever
-  Promise.race([document.fonts ? document.fonts.ready : Promise.resolve(), wait(1200)]).then(play);
+  fonts.then(play);
 })();

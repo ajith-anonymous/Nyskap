@@ -1,11 +1,10 @@
 /* =========================================================
-   Content — placeholder data. Swap names, images, quotes
-   and logos for real ones before launch.
+   Content — every word, project and setting that changes often
    ========================================================= */
 window.NYSKAP = {
   // Where logos and videos load from. This is the assets/ folder on Firebase Hosting; after changing a file there run
   //   npx firebase-tools deploy --only hosting --project nyskap-a276a
-  // Use 'assets/' to load them from this folder instead (the claude.ai v3 page needs that: it blocks other sites).
+  // Use 'assets/' to load them from this folder instead (the claude.ai pages need that: they block other sites).
   media: 'https://nyskap-a276a.web.app/',
 
   // Client logos: assets/img/clients/<file>.webp in brand colours. dark: true = has a
@@ -25,7 +24,7 @@ window.NYSKAP = {
 
   services: [
     {
-      name: 'Ads', desc: 'Performance campaigns across Meta, Google and YouTube — creative, targeting and tracking tuned to profitable growth.',
+      name: 'Ads', desc: 'Campaigns on Meta, Google and YouTube. We make the ads, track every sale and put the budget behind what works.',
       tags: ['Meta', 'Google', 'Creatives', 'Analytics'],
       icon: '<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 25v14h9l25 12V13L17 25z"/><path d="M18 39l4 14h7l-4-10.5"/><path d="M49 25a10 10 0 0 1 0 14M54 18a20 20 0 0 1 0 28"/></svg>',
       // services.html
@@ -35,7 +34,7 @@ window.NYSKAP = {
       fit: 'Brands with a working offer that want more buyers, not just more clicks.', time: 'Live within a week of kickoff', tools: 'Meta Ads, Google Ads, YouTube, GA4',
     },
     {
-      name: 'AI Automations', desc: 'Agents and workflows that take the busywork — lead routing, support, reporting and ops on autopilot.',
+      name: 'AI Automations', desc: 'Software that answers enquiries, sorts leads and builds reports, so your team keeps the work that needs a person.',
       tags: ['Agents', 'Workflows', 'LLMs', 'Integrations'],
       icon: '<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="12" y="20" width="40" height="30" rx="8"/><circle cx="24" cy="33" r="3" fill="currentColor"/><circle cx="40" cy="33" r="3" fill="currentColor"/><path d="M26 42h12M32 20v-7M6 31v9M58 31v9"/><circle cx="32" cy="10" r="3"/></svg>',
       // services.html
@@ -45,7 +44,7 @@ window.NYSKAP = {
       fit: 'Teams that answer the same messages and copy the same data every day.', time: 'First automation within a week of kickoff', tools: 'WhatsApp, email, Slack, Notion, your CRM',
     },
     {
-      name: 'Websites', desc: 'Fast, cinematic marketing sites and stores that turn visits into revenue — designed, built and shipped.',
+      name: 'Websites', desc: 'Sites and stores that load fast, look like your brand and lead people to one clear action.',
       tags: ['Design', 'Webflow', 'Next.js', 'Shopify'],
       icon: '<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M58 30V16a4 4 0 0 0-4-4H10a4 4 0 0 0-4 4v32a4 4 0 0 0 4 4h20M6 22h52"/><circle cx="12" cy="17" r="1.2" fill="currentColor"/><circle cx="18" cy="17" r="1.2" fill="currentColor"/><path d="M36 32l22 8-9 4-4 10z"/></svg>',
       // services.html
@@ -55,7 +54,7 @@ window.NYSKAP = {
       fit: 'Businesses whose site looks dated, loads slowly or brings no enquiries.', time: '4–8 weeks for most sites', tools: 'Shopify, Webflow, Next.js',
     },
     {
-      name: 'CRMs', desc: 'Pipelines your team actually uses — custom CRM setups and integrations that keep every lead in orbit.',
+      name: 'CRMs', desc: 'One place for every lead, chat and deal, set up around how your team already sells.',
       tags: ['HubSpot', 'Custom', 'Pipelines', 'Data'],
       icon: '<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="22" r="8"/><path d="M17 52c0-9 6-15 15-15s15 6 15 15z"/><circle cx="12" cy="28" r="5"/><circle cx="52" cy="28" r="5"/><path d="M4 47c0-6 3-9 8-9M60 47c0-6-3-9-8-9"/></svg>',
       // services.html
@@ -65,7 +64,7 @@ window.NYSKAP = {
       fit: 'Teams running sales from spreadsheets, chats and memory.', time: '8–16 weeks for a custom CRM', tools: 'HubSpot, custom builds, forms, WhatsApp',
     },
     {
-      name: 'SaaS', desc: 'From zero to launch — product design, architecture and engineering for subscription products that scale.',
+      name: 'SaaS', desc: 'Your product idea turned into software people can sign up for, use and pay for.',
       tags: ['Product', 'MVP', 'Dashboards', 'Billing'],
       icon: '<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 50a12 12 0 0 1-1-24 16 16 0 0 1 31 2 11 11 0 0 1-1 22z"/><path d="M32 43V30M26 35l6-6 6 6"/></svg>',
       // services.html
@@ -81,29 +80,41 @@ window.NYSKAP = {
   // which plays when the card is opened. Clear casesNote once these are real projects; it is the small line on cases.html.
   casesNote: '',
   cases: [
-    { id: 'autosolutions', client: 'Auto Solutions', title: 'A 3D story that moves as you scroll', cat: 'Website · 3D', result: 'Live website', img: 'video/autosolutions.jpg', full: true },
-    { id: 'avirastays', client: 'Avira Stays', title: 'A farmhouse booking that starts on the first screen', cat: 'Website · Hospitality', result: 'Live website', img: 'video/avirastays.jpg', full: true },
-    { id: 'surya', client: 'Surya Gold & Diamonds', title: 'A jewellery house with its own private gallery', cat: 'Website · Jewellery', result: 'Live website', img: 'video/surya.jpg', full: true },
-    { id: 'smartindia', client: 'Smart India Realtors', title: 'Homes, prices and enquiries in one clear path', cat: 'Website · Real estate', result: 'Live website', img: 'video/smartindia.jpg', full: true },
-    { id: 'twinklestar', client: 'Twinklestar', title: 'Gold, diamonds and silver, shown with care', cat: 'Website · Jewellery', result: 'Live website', img: 'video/twinklestar.jpg', full: true },
+    { id: 'autosolutions', client: 'Auto Solutions', title: 'A 3D story that moves as you scroll', cat: 'Website · 3D', result: 'Live website', img: 'video/autosolutions.jpg', url: 'https://autosolutionsindia.vercel.app/', full: true },
+    { id: 'avirastays', client: 'Avira Stays', title: 'A farmhouse booking that starts on the first screen', cat: 'Website · Hospitality', result: 'Live website', img: 'video/avirastays.jpg', url: 'https://www.avirastays.com/', full: true },
+    { id: 'surya', client: 'Surya Gold & Diamonds', title: 'A jewellery house with its own private gallery', cat: 'Website · Jewellery', result: 'Live website', img: 'video/surya.jpg', url: 'https://suryanrst.com/', full: true },
+    { id: 'smartindia', client: 'Smart India Realtors', title: 'Homes, prices and enquiries in one clear path', cat: 'Website · Real estate', result: 'Live website', img: 'video/smartindia.jpg', url: 'https://www.smartindiarealtors.in/', full: true },
+    { id: 'twinklestar', client: 'Twinklestar', title: 'Gold, diamonds and silver, shown with care', cat: 'Website · Jewellery', result: 'Live website', img: 'video/twinklestar.jpg', url: 'https://www.twinklestargd.com/', full: true },
   ],
 
-  // Placeholder testimonials — replace with real, approved client quotes.
-  voices: [
-    { brand: 'Orbitly', name: 'Client name', role: 'Founder, Orbitly', text: 'Nyskap rebuilt our store in six weeks and the numbers moved the week it launched. Calm process, sharp craft.' },
-    { brand: 'kosmo', name: 'Client name', role: 'CEO, Kosmo', text: 'They thought like a product team, not an agency. Our SaaS went from a deck to paying customers.' },
-    { brand: 'HALCYON', name: 'Client name', role: 'Head of Sales, Halcyon', text: 'The CRM finally fits how we sell. Every lead has a home and nothing slips through the cracks anymore.' },
-    { brand: 'Meteora', name: 'Client name', role: 'Marketing Lead, Meteora', text: 'Clear reporting, bold creative and ads that scale profitably. It feels like having a growth team in-house.' },
-    { brand: 'veda.', name: 'Client name', role: 'Operations, Veda', text: 'The automations they built save us hours every single day. Our support queue is the quietest it has ever been.' },
-    { brand: 'NORTHSTAR', name: 'Client name', role: 'Co-founder, Northstar', text: 'From the first call it was obvious they care about outcomes. Thoughtful, fast and genuinely great to work with.' },
+  // The card deck on the home page: how we work, each point taken from what the site already promises.
+  // Once clients have approved real quotes, they can go here in the same shape (tab, text, name, role).
+  approach: [
+    { tab: 'Price', text: 'Fixed-scope work is quoted up front, after one short call. You know the price before we start.', name: 'No surprises', role: 'Websites, SaaS, CRMs' },
+    { tab: 'Replies', text: 'You hear back within one business day, with next steps and a rough plan.', name: 'No chasing', role: 'From the first message' },
+    { tab: 'Previews', text: 'You see real pages and clickable prototypes early, and shape them with us before we build.', name: 'No big reveal', role: 'Websites, SaaS' },
+    { tab: 'Budgets', text: 'Ads start small, side by side. Money moves to the winners and the rest are switched off.', name: 'No blind spending', role: 'Ads' },
+    { tab: 'Reports', text: 'One plain monthly report: what was spent, what it earned and what comes next.', name: 'No vanity numbers', role: 'Ads, automations' },
+    { tab: 'Handover', text: 'You get the keys: an editor your team can use without us, training and clean documentation.', name: 'No lock-in', role: 'Every project' },
   ],
+
+  // Discovery calls (js/booking.js). Times are studio time; utcOffset is minutes ahead of UTC (330 = India).
+  // weekdays: 1 = Monday ... 5 = Friday. Visitors see the times in their own time zone.
+  booking: { email: 'nyskap2026@gmail.com', minutes: 15, utcOffset: 330, weekdays: [1, 2, 3, 4, 5], times: ['10:30', '12:00', '15:00', '17:30'], daysAhead: 60 },
+
+  // Where the two contact forms send. Empty = they open the visitor's email app with everything written out.
+  // Put the address of a form service here (it receives a JSON POST) and they send by themselves.
+  forms: { endpoint: '/api/contact' },
+
+  // Footer: add profiles as { name: 'Instagram', url: 'https://…' }. The column appears once there is one.
+  social: [],
 
   faqs: [
-    { q: 'What does Nyskap do?', a: 'We design and build websites, SaaS products and CRMs, set up AI automations, and run performance ads — so the whole growth system works together instead of in pieces.' },
+    { q: 'What does Nyskap do?', a: 'We design and build websites, SaaS products and CRMs, set up AI automations and run ads. You can take one of these on its own, or have us connect them into one system.' },
     { q: 'How long does a typical project take?', a: 'Marketing websites usually take 4–8 weeks. SaaS MVPs and custom CRMs run 8–16 weeks. Ads and automations can start within a week of kickoff.' },
     { q: 'How do you price projects?', a: 'Fixed-scope projects are quoted up front after a short discovery call. Ongoing work like ads or automation retainers is billed monthly.' },
-    { q: 'Do you work with early-stage startups?', a: 'Yes. We often help founders go from idea to a launched MVP, then stay on to grow it with ads, automation and iteration.' },
-    { q: 'Can you work with our existing team and tools?', a: 'Absolutely. We plug into your stack — Shopify, Webflow, HubSpot, Notion, Slack and more — and hand over clean documentation.' },
-    { q: 'What happens after launch?', a: 'We offer support and growth retainers: performance monitoring, new features, A/B tests and monthly reporting.' },
+    { q: 'Do you work with early-stage startups?', a: 'Yes. We can take you from an idea to a first version people can use, then keep improving it with you.' },
+    { q: 'Can you work with our existing team and tools?', a: 'Yes. We work with what you already use, such as Shopify, Webflow, HubSpot, Notion and Slack, and hand over clean documentation.' },
+    { q: 'What happens after launch?', a: 'We can stay on by the month: watching performance, adding features, testing ideas and sending you a plain report. If you would rather run it yourself, we hand over everything.' },
   ],
 };

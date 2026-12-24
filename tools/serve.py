@@ -17,6 +17,18 @@ class NoCache(http.server.SimpleHTTPRequestHandler):
         hidden = any(x.startswith('.') for x in os.path.relpath(p, os.getcwd()).split(os.sep) if x != '.')
         return os.path.join(p, 'not-served') if hidden else p
 
+    # Unknown addresses get the site's own 404 page, as they do on the real host.
+    def send_error(self, code, message=None, explain=None):
+        page = os.path.join(os.getcwd(), '404.html')
+        if code != 404 or not os.path.isfile(page) or 'text/html' not in self.headers.get('Accept', ''):
+            return super().send_error(code, message, explain)
+        body = open(page, 'rb').read()
+        self.send_response(404)
+        self.send_header('Content-Type', 'text/html; charset=utf-8')
+        self.send_header('Content-Length', str(len(body)))
+        self.end_headers()
+        self.wfile.write(body)
+
     # Videos ask for parts of a file when you skip through them.
     def send_head(self):
         m = re.fullmatch(r'bytes=(\d+)-(\d*)', self.headers.get('Range', ''))
@@ -56,4 +68,5 @@ class NoCache(http.server.SimpleHTTPRequestHandler):
 os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 port = int(sys.argv[1]) if len(sys.argv) > 1 else 5173
 print(f'Serving Nyskap on http://localhost:{port}')
+http.server.ThreadingHTTPServer.request_queue_size = 128   # the default of 5 drops files when several pages load at once
 http.server.ThreadingHTTPServer(('127.0.0.1', port), NoCache).serve_forever()

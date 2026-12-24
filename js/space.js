@@ -65,18 +65,20 @@
     why: ['160,72%,50%', '152,60%,46%'],
     services: ['170,70%,48%', '205,65%,52%'],
     cases: ['152,68%,52%', '262,45%,58%'],
-    voices: ['190,65%,50%', '152,60%,50%'],
+    approach: ['190,65%,50%', '152,60%,50%'],
     faq: ['205,60%,55%', '170,65%,48%'],
     contact: ['152,72%,52%', '186,62%,48%'],
     footer: ['152,70%,50%', '205,55%,50%'],
   };
   const sections = Object.keys(TONES).map(id => document.getElementById(id)).filter(Boolean);
-  let tone = '', skyIn = 0;
-  function updateTone() {
+  let tone = '', skyIn = 0, tops = [], measured = -1e9;
+  const measure = now => { measured = now; tops = sections.map(s => s.getBoundingClientRect().top + scrollY); };   // a few times a second, not every frame
+  function updateTone(now) {
     if (!glow) return;
+    if (now - measured > 600) measure(now);
     const mid = scrollY + innerHeight * 0.5;
     let cur = 'clients';
-    for (const s of sections) if (s.offsetTop <= mid) cur = s.id;
+    sections.forEach((s, i) => { if (tops[i] <= mid) cur = s.id; });
     if (cur !== tone) {
       tone = cur;
       glow.style.setProperty('--g1', `hsla(${TONES[cur][0]},.22)`);
@@ -89,12 +91,14 @@
     skyIn = k;
   }
 
-  let last = performance.now(), running = true;
+  let last = performance.now(), lastY = -1, running = true;
+  const phone = innerWidth < 701;
   function frame(now) {
-    const dt = Math.min(64, now - last); last = now;
-    updateTone();
-    if (skyIn > 0.001) draw(now, dt);
     if (running) requestAnimationFrame(frame);
+    if (phone && scrollY === lastY && now - last < 30) return;      // resting on a phone: half the frames
+    const dt = Math.min(64, now - last); last = now; lastY = scrollY;
+    updateTone(now);
+    if (skyIn > 0.001) draw(now, dt);
   }
 
   function draw(now, dt) {
@@ -107,6 +111,7 @@
         const tw = reduced ? 1 : 0.65 + 0.35 * Math.sin(t * s.tw + s.ph);
         ctx.globalAlpha = s.a * tw;
         ctx.fillStyle = `rgb(${s.c})`;
+        if (s.r < 1) { ctx.fillRect(s.x - s.r * .9, y - s.r * .9, s.r * 1.8, s.r * 1.8); continue; }   // dust: too small to see a corner
         ctx.beginPath(); ctx.arc(s.x, y, s.r, 0, 6.283); ctx.fill();
         if (s.r > 1.5) {                                      // soft halo on the brightest
           ctx.globalAlpha = s.a * tw * 0.18;

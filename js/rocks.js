@@ -6,7 +6,6 @@
    Motion is limited to a slow camera parallax.
    ========================================================= */
 import * as THREE from 'three';
-import { mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
 
 const canvas = document.getElementById('heroRocks');
 const hero = document.getElementById('hero');
@@ -35,6 +34,31 @@ function makeNoise(seed) {
   };
 }
 
+/* a sphere of even triangles whose neighbours share their corners */
+function sphere(n) {
+  const ico = new THREE.IcosahedronGeometry(1, 0).attributes.position, pos = [], idx = [], known = new Map();
+  const A = new THREE.Vector3(), B = new THREE.Vector3(), C = new THREE.Vector3(), v = new THREE.Vector3();
+  const q = x => Math.round((x + 1.1) * 5e4);
+  for (let f = 0; f < 60; f += 3) {
+    A.fromBufferAttribute(ico, f); B.fromBufferAttribute(ico, f + 1); C.fromBufferAttribute(ico, f + 2);
+    const id = [];
+    for (let i = 0; i <= n; i++) { id[i] = []; for (let j = 0; j <= n - i; j++) {
+      v.set(0, 0, 0).addScaledVector(A, (n - i - j) / n).addScaledVector(B, i / n).addScaledVector(C, j / n).normalize();
+      const edge = !i || !j || i + j === n, k = edge ? (q(v.x) * 2e5 + q(v.y)) * 2e5 + q(v.z) : 0;
+      let at = edge ? known.get(k) : undefined;
+      if (at === undefined) { at = pos.length / 3; pos.push(v.x, v.y, v.z); if (edge) known.set(k, at); }
+      id[i][j] = at;
+    } }
+    for (let i = 0; i < n; i++) for (let j = 0; j < n - i; j++) {
+      idx.push(id[i][j], id[i + 1][j], id[i][j + 1]);
+      if (i + j < n - 1) idx.push(id[i + 1][j], id[i + 1][j + 1], id[i][j + 1]);
+    }
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx);
+  return g;
+}
+
 function rockGeometry(seed, detail, flatBottom) {
   const n = makeNoise(seed);
   const fbm = (x, y, z, oct, f = 1) => { let v = 0, a = .5; for (let i = 0; i < oct; i++) { v += a * n(x * f, y * f, z * f); f *= 2.05; a *= .5; } return v; };
@@ -47,9 +71,7 @@ function rockGeometry(seed, detail, flatBottom) {
     return { c: v, r: .18 + rnd() * .28, d: .05 + rnd() * .07 };
   });
 
-  let g = new THREE.IcosahedronGeometry(1, detail);
-  g.deleteAttribute('normal'); g.deleteAttribute('uv');
-  g = mergeVertices(g);
+  const g = sphere(detail);
   const pos = g.attributes.position, v = new THREE.Vector3(), w = new THREE.Vector3();
   const disp = new Float32Array(pos.count);
   for (let i = 0; i < pos.count; i++) {
@@ -95,6 +117,7 @@ function rockGeometry(seed, detail, flatBottom) {
 }
 
 /* ---------- renderer ---------- */
+const phone = innerWidth < 701;
 const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
 renderer.setPixelRatio(Math.min(devicePixelRatio, innerWidth < 700 ? 1.25 : 1.75));
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -110,7 +133,7 @@ camera.position.set(0, 0, 14);
 scene.add(new THREE.HemisphereLight(0x22403c, 0x020303, .22));
 const key = new THREE.DirectionalLight(0xeef2ef, 3.6); key.position.set(-6, 7, 5); scene.add(key);
 key.castShadow = true;
-key.shadow.mapSize.set(2048, 2048);
+key.shadow.mapSize.set(phone ? 1024 : 2048, phone ? 1024 : 2048);
 key.shadow.camera.left = -12; key.shadow.camera.right = 12; key.shadow.camera.top = 9; key.shadow.camera.bottom = -9;
 key.shadow.camera.near = 1; key.shadow.camera.far = 50;
 key.shadow.bias = -.0006; key.shadow.normalBias = .03; key.shadow.radius = 4;
@@ -164,19 +187,23 @@ const LAYOUT = {
     { pos: [4, 7.5, -30], scale: [.6, .5, .55] },          // far off, in the empty sky between the faded words
   ],
 };
-const rocks = [
-  { seed: 3, detail: 64, flat: true, rot: [.15, .6, -.05] },
-  { seed: 8, detail: 64, flat: true, rot: [.05, -.9, .08] },
-  { seed: 13, detail: 48, flat: true, rot: [0, .3, 0] },
-  { seed: 21, detail: 48, flat: false, rot: [.6, .2, .4], drift: true },
-].map(o => {
+// sculpted one at a time, with a pause between, so the page stays responsive meanwhile
+const rocks = [];
+const breathe = () => new Promise(r => setTimeout(r, 0));
+for (const o of [
+  { seed: 3, detail: phone ? 30 : 52, flat: true, rot: [.15, .6, -.05] },
+  { seed: 8, detail: phone ? 30 : 52, flat: true, rot: [.05, -.9, .08] },
+  { seed: 13, detail: phone ? 20 : 34, flat: true, rot: [0, .3, 0] },
+  { seed: 21, detail: phone ? 16 : 26, flat: false, rot: [.6, .2, .4], drift: true },
+]) {
+  await breathe();
   const mesh = new THREE.Mesh(rockGeometry(o.seed, o.detail, o.flat), mat);
   mesh.rotation.set(...o.rot);
   mesh.castShadow = true; mesh.receiveShadow = true;
   mesh.userData = { base: new THREE.Vector3(), drift: !!o.drift };
   scene.add(mesh);
-  return mesh;
-});
+  rocks.push(mesh);
+}
 function applyLayout(mode) {
   LAYOUT[mode].forEach((l, i) => {
     rocks[i].userData.base.set(...l.pos);
@@ -194,6 +221,7 @@ function resize() {
   applyLayout(w < 701 ? 'phone' : 'desktop');
 }
 resize(); addEventListener('resize', resize);
+try { await renderer.compileAsync(scene, camera); } catch { /* it compiles on first draw instead */ }
 
 /* ---------- intro + loop ---------- */
 let intro = 0, target = 0;
@@ -208,9 +236,10 @@ let inView = true;
 new IntersectionObserver(([e]) => (inView = e.isIntersecting)).observe(hero);
 
 const clock = new THREE.Clock();
+let odd = false;
 (function tick() {
   requestAnimationFrame(tick);
-  if (!inView) return;
+  if (!inView || (phone && (odd = !odd))) return;                // almost still: 30 frames a second is plenty on a phone
   const t = clock.elapsedTime;
   const dt = Math.min(clock.getDelta(), .05);
   intro += (target - intro) * Math.min(1, dt * 1.6);
@@ -224,6 +253,7 @@ const clock = new THREE.Clock();
     r.position.y = u.base.y - (1 - intro) * 1.2;                 // rise into place on reveal
     if (u.drift) { r.rotation.y = t * .02; r.rotation.x = .6 + t * .012; r.position.x = u.base.x + Math.sin(t * .05) * .3; }
   });
+  if (intro > .999 && target) renderer.shadowMap.autoUpdate = false;   // the rocks have landed, so their shadows no longer change
   canvas.style.opacity = Math.min(1, intro * 1.3);
   renderer.render(scene, camera);
 })();

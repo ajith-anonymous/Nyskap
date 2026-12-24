@@ -142,7 +142,7 @@ let gl = null, view = { w: 1, h: 10, phone: false };
 function resize() {
   if (!gl) return;
   const W = stage.clientWidth, H = stage.clientHeight;
-  gl.renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
+  gl.renderer.setPixelRatio(Math.min(devicePixelRatio || 1, innerWidth < 701 ? 1.5 : 2));
   gl.renderer.setSize(W, H, false);
   gl.camera.aspect = W / H; gl.camera.position.z = 5 / Math.tan(gl.camera.fov * Math.PI / 360); gl.camera.updateProjectionMatrix();
   view = { w: 10 * W / H, h: 10, phone: W < 701 };         // the stage is 10 units tall
@@ -223,7 +223,10 @@ new IntersectionObserver(async ([e], io) => {
   if (!e.isIntersecting) return;
   io.disconnect();
   try { await document.fonts.load('700 96px "Inter Tight"'); } catch { /* the fallback face is fine */ }
-  gl = build(); resize(); update(0, true);
+  const made = build(); if (!made) return;
+  gl = made; resize(); gl = null;                    // size first, then let the driver prepare the materials in the background
+  try { await made.renderer.compileAsync(made.scene, made.camera); } catch { /* it compiles on first draw instead */ }
+  gl = made; update(0, true);
 }, { rootMargin: '120% 0px' }).observe(section);
 
 let inView = false, last = 0, raf = 0;

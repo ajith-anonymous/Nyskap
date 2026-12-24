@@ -1,8 +1,8 @@
 # Nyskap
 
-One-page studio website: signature loader, aurora-sky hero with 3D boulders, work, services, case studies, testimonials, FAQ, contact form and footer.
+Studio website: home page, services, case studies and a 404 page.
 
-Plain HTML, CSS and JavaScript. Libraries (GSAP, Lenis, three.js) load from a CDN.
+Plain HTML, CSS and JavaScript. Libraries (Lenis, three.js) load from a CDN.
 
 ## Run locally
 
@@ -11,6 +11,20 @@ python tools/serve.py
 ```
 
 Then open http://localhost:5173. Add `?skip` to the URL to skip the loader.
+
+## Going live
+
+Vercel is connected to this repository: every push to `main` builds and updates the live site. The settings are in `vercel.json`; no choices are needed in the dashboard. The build (`node tools/build.mjs`) writes the site to `dist/`.
+
+After adding or changing the domain in Vercel, redeploy once so the sharing links and the sitemap use it.
+
+Client logos, stills and films load from Firebase Hosting, not from Vercel. After changing a file in `assets/`, run `npx firebase-tools deploy --only hosting --project nyskap-a276a`.
+
+## Contact forms
+
+Both forms post to `api/contact.mjs`, which emails nyskap2026@gmail.com through Resend. In Vercel, add the environment variable `RESEND_API_KEY` and redeploy. Without it, or on localhost, the visitor's email app opens with the message written out.
+
+Without a verified domain, Resend only delivers to the address the Resend account was created with. Once the domain is verified there, set `CONTACT_FROM` to a sender on it.
 
 ## Folders
 

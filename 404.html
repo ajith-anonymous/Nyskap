@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Page not found | Nyskap</title>
+  <base href="/">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="assets/img/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/img/icon-180.png">
+  <meta name="theme-color" content="#050d0f">
+  <noscript><style>.loader{display:none}body.is-loading{height:auto;overflow:auto}.nav__logo,.nav__brand,.reveal{opacity:1!important;transform:none!important}</style></noscript>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="inner">
+  <!-- deep space behind every section: starfield + aurora glow (js/space.js) -->
+  <canvas class="space" id="space" aria-hidden="true"></canvas>
+  <div class="space-glow" id="spaceGlow" aria-hidden="true"></div>
+
+  <!-- Shared SVG filters -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <filter id="grain-edge" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="3" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="6" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="grain-soft" x="-2%" y="-5%" width="104%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" seed="9" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="3" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <!-- ink-bleed text distortion (rounded, slightly wobbly letterforms) -->
+    <filter id="td-sm" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="turbulence" baseFrequency="0.08" numOctaves="2" result="t1"/>
+      <feDisplacementMap in="SourceGraphic" in2="t1" scale="0.6" xChannelSelector="R" yChannelSelector="G" result="d1"/>
+      <feGaussianBlur in="d1" stdDeviation="0.3" result="b"/>
+      <feColorMatrix in="b" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 4 -2" result="r"/>
+      <feComposite in="SourceGraphic" in2="r" operator="over" result="c"/>
+      <feTurbulence type="turbulence" baseFrequency="1.8" numOctaves="2" result="t2"/>
+      <feDisplacementMap in="c" in2="t2" scale="0.6" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="td-md" x="-2%" y="-8%" width="104%" height="120%">
+      <feTurbulence type="turbulence" baseFrequency="0.04" numOctaves="2" result="t1"/>
+      <feDisplacementMap in="SourceGraphic" in2="t1" scale="1.2" xChannelSelector="R" yChannelSelector="G" result="d1"/>
+      <feGaussianBlur in="d1" stdDeviation="0.6" result="b"/>
+      <feColorMatrix in="b" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 4 -2" result="r"/>
+      <feComposite in="SourceGraphic" in2="r" operator="atop" result="c"/>
+      <feTurbulence type="turbulence" baseFrequency="1.2" numOctaves="2" result="t2"/>
+      <feDisplacementMap in="c" in2="t2" scale="1.2" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="td-lg" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="turbulence" baseFrequency="0.02" numOctaves="2" result="t1"/>
+      <feDisplacementMap in="SourceGraphic" in2="t1" scale="2.3" xChannelSelector="R" yChannelSelector="G" result="d1"/>
+      <feGaussianBlur in="d1" stdDeviation="2" result="b"/>
+      <feColorMatrix in="b" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 4 -2" result="r"/>
+      <feComposite in="SourceGraphic" in2="r" operator="atop" result="c"/>
+      <feTurbulence type="turbulence" baseFrequency="0.9" numOctaves="2" result="t2"/>
+      <feDisplacementMap in="c" in2="t2" scale="2.3" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </svg>
+
+  <!-- Custom cursor -->
+  <div class="cursor" id="cursor"><span class="cursor__label" id="cursorLabel"></span></div>
+
+  <header class="nav" id="nav">
+    <a href="index.html#top" class="nav__home" aria-label="Nyskap home">
+      <span class="nav__logo">
+        <svg viewBox="0 0 64 64" aria-hidden="true">
+          <circle cx="32" cy="32" r="9" fill="currentColor"/>
+          <ellipse cx="32" cy="32" rx="28" ry="10" fill="none" stroke="currentColor" stroke-width="3" transform="rotate(-28 32 32)"/>
+          <circle cx="55" cy="19" r="3.4" fill="currentColor"/>
+        </svg>
+      </span>
+      <span class="nav__brand mono-up td" id="navBrand"><span class="nav__brand-name">Nyskap</span><span>Studio</span></span>
+    </a>
+    <div class="nav__right" data-split>
+      <span class="sl nav__cta"><a href="index.html#contact" class="tape mono-up">Start a project</a></span>
+      <span class="sl"><button class="nav__burger" id="navBurger" type="button" aria-expanded="false" aria-controls="menu">
+        <span class="nav__burger-label mono-up" data-open="Menu" data-close="Close"><span>Menu</span></span>
+        <span class="nav__burger-lines" aria-hidden="true"><i></i><i></i></span>
+      </button></span>
+    </div>
+  </header>
+
+  <!-- full-screen menu -->
+  <div class="menu" id="menu" inert>
+    <div class="menu__glow" aria-hidden="true"></div>
+    <nav class="menu__links" aria-label="Site menu">
+      <a href="services.html" class="menu__link"><span class="menu__num">01</span><span class="menu__txt" data-text="Services">Services</span></a>
+      <a href="cases.html" class="menu__link"><span class="menu__num">02</span><span class="menu__txt" data-text="Cases">Cases</span></a>
+      <a href="index.html#approach" class="menu__link"><span class="menu__num">03</span><span class="menu__txt" data-text="Approach">Approach</span></a>
+      <a href="index.html#faq" class="menu__link"><span class="menu__num">04</span><span class="menu__txt" data-text="FAQ">FAQ</span></a>
+      <a href="index.html#contact" class="menu__link"><span class="menu__num">05</span><span class="menu__txt" data-text="Contact">Contact</span></a>
+    </nav>
+    <div class="menu__aside mono-up">
+      <p>We build systems<br>that grow you.</p>
+      <p>Websites, SaaS, CRMs,<br>AI automations, ads.</p>
+      <p class="menu__mail"><a href="mailto:nyskap2026@gmail.com">nyskap2026@gmail.com</a></p>
+    </div>
+  </div>
+
+  <main id="top">
+    <section class="phead section lost">
+      <p class="label">404</p>
+      <h1 class="display">This page left <em>orbit</em></h1>
+      <p class="phead__text">The address may be old or mistyped. Everything else is still here.</p>
+      <div class="hero__cta"><a class="btn-launch" href="index.html"><span>Back to the home page</span><span class="btn-launch__icon" aria-hidden="true">↗</span></a><a class="hero__link" href="cases.html">See the work</a></div>
+    </section>
+  </main>
+
+  <!-- FOOTER (same on every page; js/footer.js draws the name) -->
+  <footer class="footer" id="footer">
+    <div class="footer__top">
+      <p class="footer__lead">Websites, SaaS, CRMs, AI automations and ads that work as <em>one system.</em></p>
+      <nav class="footer__cols" id="footerCols" aria-label="Footer">
+        <div><p>Explore</p><a href="services.html">Services</a><a href="cases.html">Case studies</a><a href="index.html#approach">How we work</a><a href="index.html#faq">FAQ</a></div>
+        <div><p>Services</p><a href="services.html#ads">Ads</a><a href="services.html#ai-automations">AI Automations</a><a href="services.html#websites">Websites</a><a href="services.html#crms">CRMs</a><a href="services.html#saas">SaaS</a></div>
+        <div><p>Contact</p><a href="mailto:nyskap2026@gmail.com">nyskap2026@gmail.com</a><a href="index.html#contact">Start a project</a></div>
+      </nav>
+    </div>
+    <button type="button" class="footer__name" id="footerName" aria-label="Nyskap. Press to send the light around the name.">
+      <span class="footer__word" aria-hidden="true">NYSKAP</span>
+      <canvas class="footer__cv" id="footerCv" aria-hidden="true"></canvas>
+    </button>
+    <div class="footer__bottom">
+      <span>© 2026 Nyskap Studio</span>
+      <span id="localTime"></span>
+      <a href="404.html#top">Back to top <span aria-hidden="true">↑</span></a>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/footer.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/space.js"></script>
+</body>
+</html>

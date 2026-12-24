@@ -45,27 +45,31 @@
     });
   });
   list.addEventListener('pointerleave', () => { pv.ts = 0; curCase = -1; });
-  (function pvLoop() {
+  let pvOn = false;                                            // runs only while the preview is on the move
+  const wake = () => { if (!pvOn) { pvOn = true; requestAnimationFrame(pvLoop); } };
+  if (matchMedia('(hover: hover)').matches) { list.addEventListener('pointermove', wake); list.addEventListener('pointerleave', wake); }
+  function pvLoop() {
+    if (pv.s < .004 && !pv.ts) { pv.s = 0; preview.style.opacity = 0; pvOn = false; return; }
     requestAnimationFrame(pvLoop);
     const dx = pv.tx - pv.x;
     pv.x += dx * .12; pv.y += (pv.ty - pv.y) * .12; pv.s += (pv.ts - pv.s) * .14;
     pv.rot += ((dx * .04) - pv.rot) * .1;
     preview.style.opacity = pv.s > .01 ? 1 : 0;
     preview.style.transform = `translate(${pv.x}px, ${pv.y}px) translate(-50%, -50%) scale(${pv.s}) rotate(${Math.max(-12, Math.min(12, pv.rot))}deg)`;
-  })();
+  }
 
-  /* ---------------- VOICES: swipeable card deck ---------------- */
+  /* ---------------- HOW WE WORK: swipeable card deck ---------------- */
   const deck = $('#deck');
-  const V = D.voices, total = V.length;
+  const V = D.approach, total = V.length;
   $('#vTotal').textContent = pad2(total);
   deck.innerHTML = V.map((v, i) => `
     <article class="vcard" data-i="${i}" data-skin="${[0, 1, 2, 3][i % 4]}">
-      <div class="vcard__top"><span class="vcard__quote-mark">“</span><span class="vcard__count">${pad2(i + 1)} / ${pad2(total)}</span></div>
+      <div class="vcard__top"><span class="vcard__tab">${v.tab}</span><span class="vcard__count">${pad2(i + 1)} / ${pad2(total)}</span></div>
       <p class="vcard__text">${v.text}</p>
-      <div class="vcard__foot"><div><div class="vcard__name">${v.name}</div><div class="vcard__role">${v.role}</div></div><div class="vcard__brand">${v.brand}</div></div>
+      <div class="vcard__foot"><div class="vcard__name">${v.name}</div><div class="vcard__role">${v.role}</div></div>
     </article>`).join('');
   const vcards = [...deck.querySelectorAll('.vcard')];
-  $('#vClients').innerHTML = V.map((v, i) => `<button class="vclient" data-i="${i}">${v.brand}</button>`).join('');
+  $('#vClients').innerHTML = V.map((v, i) => `<button type="button" class="vclient" data-i="${i}">${v.tab}</button>`).join('');
   const vclients = [...document.querySelectorAll('.vclient')];
   let order = V.map((_, i) => i); // order[0] is on top
   const STACK = [
@@ -81,22 +85,22 @@
       c.style.transition = animate ? 'transform .8s cubic-bezier(.16,1,.3,1), opacity .5s' : 'none';
       c.style.transform = `translate(${st.x}px, ${st.y}px) rotate(${st.r}deg) scale(${st.s})`;
       c.style.opacity = pos < STACK.length ? 1 : 0;
-      c.classList.toggle('is-top', pos === 0);
+      c.classList.toggle('is-top', pos === 0); c.setAttribute('aria-hidden', String(pos !== 0));
     });
     const top = order[0];
     $('#vNum').textContent = pad2(top + 1);
     $('#vBar').style.width = ((top + 1) / total * 100) + '%';
-    vclients.forEach((b, i) => b.classList.toggle('is-active', i === top));
+    vclients.forEach((b, i) => { b.classList.toggle('is-active', i === top); b.setAttribute('aria-pressed', String(i === top)); });
   }
   layout(false);
 
   let busy = false;
-  function flyOut(dir = 1) {
+  function flyOut(dir = 1, to = order[1]) {
     if (busy) return; busy = true;
     const c = vcards[order[0]];
     c.style.transition = 'transform .55s cubic-bezier(.55,0,.8,.3)';
     c.style.transform = `translate(${dir * 120}%, ${-60}px) rotate(${dir * 24}deg)`;
-    setTimeout(() => { order.push(order.shift()); layout(); setTimeout(() => (busy = false), 250); }, 380);
+    setTimeout(() => { while (order[0] !== to) order.push(order.shift()); layout(); setTimeout(() => (busy = false), 250); }, 380);
   }
   function flyIn() {
     if (busy) return; busy = true;
@@ -109,15 +113,13 @@
     setTimeout(() => (busy = false), 500);
   }
   function goTo(i) {
-    const steps = order.indexOf(i);
-    if (steps <= 0) return;
-    let k = 0; const step = () => { if (k++ < steps) { flyOut(1); setTimeout(step, 420); } };
-    step();
+    if (order[0] !== i) flyOut(1, i);                          // straight to that card, however far down it is
   }
   $('#vNext').addEventListener('click', () => flyOut(1));
   $('#vPrev').addEventListener('click', flyIn);
   vclients.forEach(b => b.addEventListener('click', () => goTo(+b.dataset.i)));
   addEventListener('keydown', e => {
+    if (e.target.closest && e.target.closest('input, textarea, dialog')) return;
     const r = deck.getBoundingClientRect();
     if (r.bottom < 0 || r.top > innerHeight) return;
     if (e.key === 'ArrowRight') flyOut(1);
@@ -147,7 +149,7 @@
   faq.innerHTML = D.faqs.map((f, i) => `
     <div class="qa">
       <button class="qa__q" aria-expanded="false" aria-controls="qa${i}"><span>${f.q}</span><span class="qa__plus" aria-hidden="true">+</span></button>
-      <div class="qa__a" id="qa${i}" role="region"><p>${f.a}</p></div>
+      <div class="qa__a" id="qa${i}"><p>${f.a}</p></div>
     </div>`).join('');
   faq.querySelectorAll('.qa').forEach(qa => {
     const btn = $('.qa__q', qa), ans = $('.qa__a', qa);
@@ -157,24 +159,31 @@
       qa.classList.toggle('is-open', open);
       btn.setAttribute('aria-expanded', open);
       ans.style.height = open ? ans.scrollHeight + 'px' : 0;
-      setTimeout(() => window.ScrollTrigger && ScrollTrigger.refresh(), 650);
     });
   });
 
-  /* ---------------- CONTACT form (front-end only for now) ---------------- */
-  const form = $('#contactForm'), status = $('#formStatus');
-  form.addEventListener('submit', e => {
+  /* ---------------- MESSAGE form: checks here, sending in js/booking.js ---------------- */
+  const form = $('#contactForm'), status = $('#formStatus'), acts = $('#msgActs');
+  const good = i => i.value.trim() && (i.type !== 'email' || /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(i.value.trim()));
+  form.addEventListener('input', e => {
+    const f = e.target.closest('.is-invalid');
+    if (f && good(e.target)) { f.classList.remove('is-invalid'); e.target.removeAttribute('aria-invalid'); if (!$('.is-invalid', form)) status.textContent = ''; }
+  });
+  form.addEventListener('submit', async e => {
     e.preventDefault();
-    let ok = true;
-    form.querySelectorAll('[required]').forEach(inp => {
-      const valid = inp.value.trim() && (inp.type !== 'email' || /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(inp.value));
-      inp.closest('.field').classList.toggle('is-invalid', !valid);
-      if (!valid) ok = false;
+    let bad = null;
+    form.querySelectorAll('[required]').forEach(i => {
+      const ok = good(i); i.closest('.field').classList.toggle('is-invalid', !ok); i.setAttribute('aria-invalid', String(!ok)); if (!ok && !bad) bad = i;
     });
-    if (!ok) { status.textContent = 'Please fill in your name, a valid email and a short message.'; return; }
-    const btn = $('.btn-launch', form);
-    btn.animate([{ transform: 'translateY(0)' }, { transform: 'translateY(-8px)' }, { transform: 'translateY(0)' }], { duration: 500, easing: 'ease-out' });
-    status.textContent = 'Message launched ✦ We will reply within one business day.';
-    form.reset();
+    acts.hidden = true;
+    if (bad) { status.textContent = 'Please fill in your name, a valid email and a short message.'; bad.focus(); return; }
+    const f = new FormData(form), v = k => f.get(k) ? String(f.get(k)).trim() : '', need = f.getAll('svc').join(', ');
+    const text = [v('message'), '', `Name: ${v('name')}`, `Email: ${v('email')}`, v('company') && `Company: ${v('company')}`, need && `Needs: ${need}`, v('budget') && `Budget: ${v('budget')}`].filter((l, i) => l || i === 1).join('\n');
+    const btn = $('.btn-launch', form); btn.disabled = true; status.textContent = 'Sending…';
+    const r = await D.send({ kind: 'message', subject: `New project: ${v('company') || v('name')}`, text, email: v('email') });
+    btn.disabled = false;
+    if (r.sent) { status.textContent = 'Message received. We reply within one business day.'; form.reset(); return; }
+    status.textContent = 'One last step: press send in the email app that just opened.';
+    $('#msgMail').href = r.link; $('#msgCopy').dataset.copy = text; acts.hidden = false;
   });
 })();

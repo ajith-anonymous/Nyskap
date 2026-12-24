@@ -113,7 +113,7 @@ export function showObjects({ canvas, holder, current, frame, near = holder }) {
   function resize() {
     if (!gl) return;
     const w = box.clientWidth, h = box.clientHeight;
-    gl.renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
+    gl.renderer.setPixelRatio(Math.min(devicePixelRatio || 1, innerWidth < 701 ? 1.5 : 2));
     gl.renderer.setSize(w, h, false);
     // world units: the card is 2 tall; the object sits a little above the middle
     gl.camera.aspect = w / h; gl.camera.position.z = 1 / Math.tan(gl.camera.fov * Math.PI / 360); gl.camera.updateProjectionMatrix();
@@ -149,11 +149,12 @@ export function showObjects({ canvas, holder, current, frame, near = holder }) {
   }
 
   /* ---------- build just before it is needed, draw only while on screen ---------- */
-  new IntersectionObserver(([e], io) => {
+  new IntersectionObserver(async ([e], io) => {
     if (!e.isIntersecting) return;
-    io.disconnect(); gl = build(canvas);
-    if (!gl) { document.documentElement.classList.add('no-gl'); return; }
-    resize(); render(0, true);
+    io.disconnect(); const made = build(canvas);
+    if (!made) { document.documentElement.classList.add('no-gl'); return; }
+    try { await made.renderer.compileAsync(made.scene, made.camera); } catch { /* it compiles on first draw instead */ }
+    gl = made; resize(); render(0, true);
   }, { rootMargin: '100% 0px' }).observe(near);
 
   let inView = false, last = 0, raf = 0;

@@ -3,14 +3,27 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Nyskap — Interactive &amp; Growth Studio</title>
-  <meta name="claude:search" content="A dark, cinematic website for a digital studio that builds websites, SaaS, CRMs, AI automations and ads. Opens with a handwritten signature loader and a full-screen animated hero, then client logos, a broken bridge that joins up on scroll, services with 3D objects, case studies, a testimonial card deck, FAQs and a contact form. Links to a page explaining each service and a page of case study films." />
-  <meta name="description" content="Nyskap is a studio building websites, SaaS, CRMs, AI automations and ads that move brands forward." />
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%230a0b0c%22/%3E%3Ccircle cx=%2232%22 cy=%2232%22 r=%229%22 fill=%22%23ecece7%22/%3E%3Cellipse cx=%2232%22 cy=%2232%22 rx=%2226%22 ry=%229%22 fill=%22none%22 stroke=%22%23ecece7%22 stroke-width=%223%22 transform=%22rotate(-28 32 32)%22/%3E%3C/svg%3E">
+  <title>Nyskap | Websites, SaaS, CRMs, AI automations and ads</title>
+  <meta name="claude:search" content="A dark, cinematic website for a digital studio that builds websites, SaaS, CRMs, AI automations and ads. Opens with a handwritten signature loader and a full-screen animated hero, then client logos, a broken bridge that joins up on scroll, services with 3D objects, case studies, a card deck on how the studio works, FAQs and a contact form. Links to a page explaining each service and a page of case study films." />
+  <meta name="description" content="Nyskap is a studio that builds websites, SaaS, CRMs, AI automations and ads, and connects them into one system that brings in customers.">
+  <link rel="icon" href="assets/img/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/img/icon-180.png">
+  <meta name="theme-color" content="#050d0f">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Nyskap">
+  <meta property="og:title" content="Nyskap | Websites, SaaS, CRMs, AI automations and ads">
+  <meta property="og:description" content="Nyskap is a studio that builds websites, SaaS, CRMs, AI automations and ads, and connects them into one system that brings in customers.">
+  <meta property="og:image" content="assets/img/share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="We build systems that grow you. Nyskap Studio.">
+  <meta name="twitter:card" content="summary_large_image">
+  <noscript><style>.loader{display:none}body.is-loading{height:auto;overflow:auto}.nav__logo,.nav__brand,.reveal{opacity:1!important;transform:none!important}</style></noscript>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400..800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css" />
+  <script type="application/ld+json">{ "@context": "https://schema.org", "@type": "ProfessionalService", "name": "Nyskap Studio", "email": "nyskap2026@gmail.com", "description": "Studio that builds websites, SaaS, CRMs, AI automations and ads.", "makesOffer": [ { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Ads" } }, { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "AI automations" } }, { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Websites" } }, { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "CRMs" } }, { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "SaaS" } } ] }</script>
 </head>
 <body class="is-loading">
   <!-- deep space behind every section: starfield + aurora glow (js/space.js) -->
@@ -64,10 +77,10 @@
   <!-- =========================================================
        PHASE 1 — LOADER (signature + space warp)
        ========================================================= -->
-  <div class="loader" id="loader" aria-hidden="true">
-    <canvas class="loader__stars" id="loaderStars"></canvas>
+  <div class="loader" id="loader">
+    <canvas class="loader__stars" id="loaderStars" aria-hidden="true"></canvas>
     <div class="loader__sig">
-      <svg id="signature" viewBox="0 0 900 380" class="sig-svg">
+      <svg id="signature" aria-hidden="true" viewBox="0 0 900 380" class="sig-svg">
         <g class="sig-skew" transform="translate(64 0) skewX(-11)">
         <g class="sig-pens" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" filter="url(#pen-ink)">
           <!-- N -->
@@ -84,8 +97,9 @@
     </div>
     <div class="loader__meta">
       <span>Nyskap&nbsp;Studio</span>
-      <span>Est. 2026 — Orbiting your growth</span>
+      <span>Est. 2026</span>
     </div>
+    <button type="button" class="loader__skip" id="loaderSkip">Skip intro</button>
     <span class="loader__num" id="loaderNum">000</span>
   </div>
 
@@ -116,19 +130,19 @@
   </header>
 
   <!-- full-screen menu -->
-  <div class="menu" id="menu" aria-label="Site menu" inert>
+  <div class="menu" id="menu" inert>
     <div class="menu__glow" aria-hidden="true"></div>
-    <nav class="menu__links">
+    <nav class="menu__links" aria-label="Site menu">
       <a href="#services" class="menu__link"><span class="menu__num">01</span><span class="menu__txt" data-text="Services">Services</span></a>
       <a href="#cases" class="menu__link"><span class="menu__num">02</span><span class="menu__txt" data-text="Cases">Cases</span></a>
-      <a href="#voices" class="menu__link"><span class="menu__num">03</span><span class="menu__txt" data-text="Voices">Voices</span></a>
+      <a href="#approach" class="menu__link"><span class="menu__num">03</span><span class="menu__txt" data-text="Approach">Approach</span></a>
       <a href="#faq" class="menu__link"><span class="menu__num">04</span><span class="menu__txt" data-text="FAQ">FAQ</span></a>
       <a href="#contact" class="menu__link"><span class="menu__num">05</span><span class="menu__txt" data-text="Contact">Contact</span></a>
     </nav>
     <div class="menu__aside mono-up">
       <p>We build systems<br>that grow you.</p>
-      <p>Websites, AI automations,<br>SaaS, CRMs.</p>
-      <p class="menu__mail">hello@nyskap.studio</p>
+      <p>Websites, SaaS, CRMs,<br>AI automations, ads.</p>
+      <p class="menu__mail"><a href="mailto:nyskap2026@gmail.com">nyskap2026@gmail.com</a></p>
     </div>
   </div>
 
@@ -139,6 +153,7 @@
       <div class="hero__tag">
         <h1 class="hero__line" id="heroLine" aria-label="We build systems that grow you."><span class="hl">We build</span><span class="hl">systems</span><span class="hl">that <em>grow you.</em></span></h1>
         <p class="hero__sub mono-up td" data-split="late"><span class="sl"><span>Built for a universe of possibilities.</span></span></p>
+        <div class="hero__cta"><a class="btn-launch" href="#contact"><span>Start a project</span><span class="btn-launch__icon" aria-hidden="true">↗</span></a><a class="hero__link" href="#cases">See the work</a></div>
       </div>
       <canvas class="hero__rocks" id="heroRocks" aria-hidden="true"></canvas>
       <div class="hero__fog" aria-hidden="true"></div>
@@ -153,8 +168,8 @@
          ========================================================= -->
     <section class="work clients section" id="clients">
       <div class="section__head">
-        <p class="label">/02 &nbsp;Good work. Great orbits.</p>
-        <p class="label label--mute hide-sm">D2C · SaaS · Fintech · Wellness · Retail</p>
+        <p class="label">/02 &nbsp;Brands in our orbit</p>
+        <p class="label label--mute hide-sm">Jewellery · Real estate · Hospitality</p>
       </div>
 
       <div class="marquee-wrap">
@@ -197,7 +212,7 @@
       </div>
       <div class="more">
         <p class="more__text">What each service includes, how we work and how long it takes.</p>
-        <a class="btn-launch" href="services.html"><span>View more</span><span class="btn-launch__icon" aria-hidden="true">↗</span></a>
+        <a class="btn-launch" href="services.html"><span>See all services</span><span class="btn-launch__icon" aria-hidden="true">↗</span></a>
       </div>
     </section>
 
@@ -210,33 +225,33 @@
       <h2 class="display reveal">Missions <em>logged</em></h2>
       <ul class="cases__list" id="casesList"></ul>
       <div class="more">
-        <p class="more__text">Every project, with a short film of each one.</p>
-        <a class="btn-launch" href="cases.html"><span>View more case studies</span><span class="btn-launch__icon" aria-hidden="true">↗</span></a>
+        <p class="more__text">A short film of each project, and a link to the live site.</p>
+        <a class="btn-launch" href="cases.html"><span>See all case studies</span><span class="btn-launch__icon" aria-hidden="true">↗</span></a>
       </div>
       <div class="cases__preview" id="casesPreview"><div class="cases__preview-inner" id="casesPreviewInner"></div></div>
     </section>
 
-    <!-- VOICES -->
-    <section class="voices section" id="voices">
+    <!-- HOW WE WORK: a deck of cards, text in js/data.js -->
+    <section class="voices section" id="approach">
       <div class="voices__left">
-        <p class="label">/05 &nbsp;Voices</p>
-        <h2 class="voices__title reveal">Gravity is earned.<br>Not marketed.</h2>
+        <p class="label">/05 &nbsp;How we work</p>
+        <h2 class="voices__title reveal">Gravity is earned.<br><em>Here is how.</em></h2>
         <div class="voices__counter">
           <span class="voices__num" id="vNum">01</span>
           <div class="voices__meta">
-            <span class="label label--mute">of <span id="vTotal">06</span> founders &amp; operators</span>
+            <span class="label label--mute">of <span id="vTotal">06</span> ways we earn it</span>
             <div class="voices__bar"><span id="vBar"></span></div>
           </div>
           <div class="voices__arrows">
-            <button class="circle-btn" id="vPrev" aria-label="Previous testimonial">←</button>
-            <button class="circle-btn" id="vNext" aria-label="Next testimonial">→</button>
+            <button type="button" class="circle-btn" id="vPrev" aria-label="Previous card">←</button>
+            <button type="button" class="circle-btn" id="vNext" aria-label="Next card">→</button>
           </div>
         </div>
         <div class="voices__clients" id="vClients"></div>
       </div>
       <div class="voices__right">
-        <div class="deck" id="deck"></div>
-        <p class="label label--mute center deck__hint">Drag the card or use ← → to flip through</p>
+        <div class="deck" id="deck" aria-live="polite"></div>
+        <p class="label label--mute center deck__hint"><span class="only-hover">Drag the card or use ← → to flip through</span><span class="only-touch">Swipe the card to flip through</span></p>
       </div>
     </section>
 
@@ -249,84 +264,172 @@
       <div class="faq__list" id="faqList"></div>
     </section>
 
+    <!-- PORTAL — a thought gets built, then we fly through the O of "world"
+         into the contact section, which waits pinned behind it (js/portal.js) -->
+    <div class="portal" id="portal">
+      <div class="portal__stage">
+        <p class="portal__say">It already works in your head. <em>Let's put it in the world.</em></p>
+        <canvas class="portal__cv" id="portalCv" aria-hidden="true"></canvas>
+      </div>
+      <div class="portal__run" aria-hidden="true"></div>
+      <span class="portal__anchor" id="contact"></span>
+
     <!-- CONNECT -->
-    <section class="contact section" id="contact">
+    <section class="contact section" aria-label="Let's connect">
       <div class="contact__left">
         <p class="label">/07 &nbsp;Let's connect</p>
         <h2 class="contact__title reveal">Got a project<br>in <em>orbit?</em></h2>
         <p class="body-lg">Tell us where you want to go. We reply within one business day with next steps and a rough plan.</p>
         <div class="contact__direct mono-up">
-          <a href="mailto:hello@nyskap.studio" class="link-roll"><span>hello@nyskap.studio</span></a>
+          <a href="mailto:nyskap2026@gmail.com" class="link-roll"><span>nyskap2026@gmail.com</span></a>
           <span class="label--mute">Mon–Fri · 10:00–19:00</span>
         </div>
       </div>
-      <form class="form" id="contactForm" novalidate>
-        <div class="form__row">
-          <label class="field"><span class="field__label">Your name</span><input name="name" required autocomplete="name" placeholder="Jane Doe"></label>
-          <label class="field"><span class="field__label">Email</span><input name="email" type="email" required autocomplete="email" placeholder="jane@company.com"></label>
+      <div class="contact__right">
+        <div class="switch" role="tablist" aria-label="How would you like to start?">
+          <button type="button" role="tab" id="tabCall" aria-controls="booking" aria-selected="true">Book a call</button>
+          <button type="button" role="tab" id="tabMsg" aria-controls="message" aria-selected="false" tabindex="-1">Send a message</button>
         </div>
-        <label class="field"><span class="field__label">Company</span><input name="company" autocomplete="organization" placeholder="Company / brand"></label>
-        <fieldset class="field">
-          <legend class="field__label">What do you need?</legend>
-          <div class="chips">
-            <label class="chip"><input type="checkbox" name="svc" value="Ads"><span>Ads</span></label>
-            <label class="chip"><input type="checkbox" name="svc" value="AI Automations"><span>AI Automations</span></label>
-            <label class="chip"><input type="checkbox" name="svc" value="Websites"><span>Websites</span></label>
-            <label class="chip"><input type="checkbox" name="svc" value="CRMs"><span>CRMs</span></label>
-            <label class="chip"><input type="checkbox" name="svc" value="SaaS"><span>SaaS</span></label>
+
+        <!-- booking (js/booking.js, hours in js/data.js) -->
+        <div class="bk" id="booking" role="tabpanel" aria-labelledby="tabCall">
+          <div class="bk__step" data-step="when">
+            <div class="bk__head">
+              <h3 class="bk__title" tabindex="-1">Discovery call <span>15 min</span></h3>
+              <div class="bk__nav">
+                <span id="bkMonth" aria-live="polite"></span>
+                <button type="button" class="bk__arrow" id="bkPrevM" aria-label="Previous month">←</button>
+                <button type="button" class="bk__arrow" id="bkNextM" aria-label="Next month">→</button>
+              </div>
+            </div>
+            <div class="bk__body">
+              <div class="bk__cal">
+                <div class="bk__week" aria-hidden="true"><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span><span>Su</span></div>
+                <div class="bk__grid" id="bkGrid" role="group" aria-label="Pick a day"></div>
+              </div>
+              <div class="bk__slots">
+                <p class="bk__date" id="bkDate" aria-live="polite"></p>
+                <div class="bk__times" id="bkTimes" role="group" aria-label="Pick a time"></div>
+              </div>
+            </div>
+            <div class="bk__foot">
+              <p class="bk__note" id="bkZone"></p>
+              <button type="button" class="btn-launch" id="bkNext" disabled><span class="btn-launch__text">Pick a time</span><span class="btn-launch__icon" aria-hidden="true">→</span></button>
+            </div>
           </div>
-        </fieldset>
-        <fieldset class="field">
-          <legend class="field__label">Budget</legend>
-          <div class="chips">
-            <label class="chip"><input type="radio" name="budget" value="<5k"><span>&lt; $5k</span></label>
-            <label class="chip"><input type="radio" name="budget" value="5-15k"><span>$5k – 15k</span></label>
-            <label class="chip"><input type="radio" name="budget" value="15-50k"><span>$15k – 50k</span></label>
-            <label class="chip"><input type="radio" name="budget" value="50k+"><span>$50k +</span></label>
+
+          <form class="bk__step form" data-step="who" id="bkForm" novalidate hidden>
+            <div class="bk__head">
+              <h3 class="bk__title" tabindex="-1" id="bkSum"></h3>
+              <button type="button" class="bk__link" data-back>Change time</button>
+            </div>
+            <div class="form__row">
+              <label class="field"><span class="field__label">Your name</span><input name="name" required autocomplete="name" placeholder="Jane Doe"></label>
+              <label class="field"><span class="field__label">Email</span><input name="email" type="email" required autocomplete="email" placeholder="jane@company.com"></label>
+            </div>
+            <fieldset class="field">
+              <legend class="field__label">What do you need? (optional)</legend>
+              <div class="chips">
+                  <label class="chip"><input type="checkbox" name="svc" value="Ads"><span>Ads</span></label>
+                  <label class="chip"><input type="checkbox" name="svc" value="AI Automations"><span>AI Automations</span></label>
+                  <label class="chip"><input type="checkbox" name="svc" value="Websites"><span>Websites</span></label>
+                  <label class="chip"><input type="checkbox" name="svc" value="CRMs"><span>CRMs</span></label>
+                  <label class="chip"><input type="checkbox" name="svc" value="SaaS"><span>SaaS</span></label>
+              </div>
+            </fieldset>
+            <label class="field"><span class="field__label">What should we know? (optional)</span><textarea name="note" rows="2" placeholder="One line is enough"></textarea></label>
+            <button class="btn-launch" type="submit"><span class="btn-launch__text">Request this call</span><span class="btn-launch__icon" aria-hidden="true">↗</span></button>
+            <p class="form__status" id="bkStatus" role="status"></p>
+          </form>
+
+          <div class="bk__step" data-step="sent" hidden>
+            <h3 class="bk__title" tabindex="-1" id="bkDone">One last step: press send</h3>
+            <p class="bk__lead" id="bkLead">Your email app should now be open with this request written out. Once you send it, we reply to confirm the time.</p>
+            <pre class="bk__text" id="bkText"></pre>
+            <div class="bk__acts">
+              <a class="btn-launch" id="bkMail" href="mailto:nyskap2026@gmail.com"><span class="btn-launch__text">Open email again</span><span class="btn-launch__icon" aria-hidden="true">↗</span></a>
+              <button type="button" class="bk__link" id="bkCopy">Copy the details</button>
+              <button type="button" class="bk__link" data-back>Change time</button>
+            </div>
           </div>
-        </fieldset>
-        <label class="field"><span class="field__label">Tell us about it</span><textarea name="message" rows="4" required placeholder="Goals, timeline, links…"></textarea></label>
-        <button class="btn-launch" type="submit"><span class="btn-launch__text">Launch message</span><span class="btn-launch__icon">↗</span></button>
-        <p class="form__status" id="formStatus" role="status"></p>
-      </form>
+        </div>
+
+        <div id="message" role="tabpanel" aria-labelledby="tabMsg" hidden>
+          <form class="form" id="contactForm" novalidate>
+            <div class="form__row">
+              <label class="field"><span class="field__label">Your name</span><input name="name" required autocomplete="name" placeholder="Jane Doe"></label>
+              <label class="field"><span class="field__label">Email</span><input name="email" type="email" required autocomplete="email" placeholder="jane@company.com"></label>
+            </div>
+            <label class="field"><span class="field__label">Company</span><input name="company" autocomplete="organization" placeholder="Company / brand"></label>
+            <fieldset class="field">
+              <legend class="field__label">What do you need?</legend>
+              <div class="chips">
+                <label class="chip"><input type="checkbox" name="svc" value="Ads"><span>Ads</span></label>
+                <label class="chip"><input type="checkbox" name="svc" value="AI Automations"><span>AI Automations</span></label>
+                <label class="chip"><input type="checkbox" name="svc" value="Websites"><span>Websites</span></label>
+                <label class="chip"><input type="checkbox" name="svc" value="CRMs"><span>CRMs</span></label>
+                <label class="chip"><input type="checkbox" name="svc" value="SaaS"><span>SaaS</span></label>
+              </div>
+            </fieldset>
+            <fieldset class="field">
+              <legend class="field__label">Budget</legend>
+              <div class="chips">
+                <label class="chip"><input type="radio" name="budget" value="<5k"><span>&lt; $5k</span></label>
+                <label class="chip"><input type="radio" name="budget" value="5-15k"><span>$5k – 15k</span></label>
+                <label class="chip"><input type="radio" name="budget" value="15-50k"><span>$15k – 50k</span></label>
+                <label class="chip"><input type="radio" name="budget" value="50k+"><span>$50k +</span></label>
+              </div>
+            </fieldset>
+            <label class="field"><span class="field__label">Tell us about it</span><textarea name="message" rows="4" required placeholder="Goals, timeline, links…"></textarea></label>
+            <button class="btn-launch" type="submit"><span class="btn-launch__text">Send message</span><span class="btn-launch__icon" aria-hidden="true">↗</span></button>
+            <p class="form__status" id="formStatus" role="status"></p>
+            <div class="bk__acts" id="msgActs" hidden><a class="bk__link" id="msgMail" href="mailto:nyskap2026@gmail.com">Open email again</a><button type="button" class="bk__link" id="msgCopy">Copy the message</button></div>
+          </form>
+        </div>
+      </div>
+
+      <ol class="after" aria-label="What happens next">
+        <li><span class="after__n">1</span><h3>We confirm</h3><p>You hear back within one business day.</p></li>
+        <li><span class="after__n">2</span><h3>We talk</h3><p>15 minutes on where you want to go.</p></li>
+        <li><span class="after__n">3</span><h3>You get a plan</h3><p>Next steps and a rough plan. Fixed-scope work is quoted up front.</p></li>
+      </ol>
     </section>
+      <div class="portal__hold" aria-hidden="true"></div>
+    </div>
   </main>
 
-  <!-- FOOTER -->
+  <!-- FOOTER (same on every page; js/footer.js draws the name) -->
   <footer class="footer" id="footer">
     <div class="footer__top">
-      <div>
-        <p class="label">Nyskap Studio</p>
-        <p class="body-lg footer__lead">Websites, SaaS, CRMs, AI automations &amp; ads — engineered to compound.</p>
-      </div>
-      <div class="footer__cols mono-up">
-        <div><p class="label--mute">Explore</p><a href="#services" data-scramble>Services</a><a href="#cases" data-scramble>Cases</a><a href="#faq" data-scramble>FAQ</a></div>
-        <div><p class="label--mute">Social</p><a href="#" data-scramble>Instagram</a><a href="#" data-scramble>LinkedIn</a><a href="#" data-scramble>Behance</a><a href="#" data-scramble>X / Twitter</a></div>
-        <div><p class="label--mute">Contact</p><a href="mailto:hello@nyskap.studio" data-scramble>hello@nyskap.studio</a><a href="#contact" data-scramble>Start a project</a></div>
-      </div>
+      <p class="footer__lead">Websites, SaaS, CRMs, AI automations and ads that work as <em>one system.</em></p>
+      <nav class="footer__cols" id="footerCols" aria-label="Footer">
+        <div><p>Explore</p><a href="services.html">Services</a><a href="cases.html">Case studies</a><a href="#approach">How we work</a><a href="#faq">FAQ</a></div>
+        <div><p>Services</p><a href="services.html#ads">Ads</a><a href="services.html#ai-automations">AI Automations</a><a href="services.html#websites">Websites</a><a href="services.html#crms">CRMs</a><a href="services.html#saas">SaaS</a></div>
+        <div><p>Contact</p><a href="mailto:nyskap2026@gmail.com">nyskap2026@gmail.com</a><a href="#contact">Start a project</a></div>
+      </nav>
     </div>
-    <div class="footer__name" id="footerName" aria-label="Nyskap">
-      <canvas class="footer__stars" id="footerStars"></canvas>
-      <div class="footer__word" id="footerWord"></div>
-    </div>
-    <div class="footer__bottom mono-up">
+    <button type="button" class="footer__name" id="footerName" aria-label="Nyskap. Press to send the light around the name.">
+      <span class="footer__word" aria-hidden="true">NYSKAP</span>
+      <canvas class="footer__cv" id="footerCv" aria-hidden="true"></canvas>
+    </button>
+    <div class="footer__bottom">
       <span>© 2026 Nyskap Studio</span>
-      <span class="hide-sm" id="localTime">—</span>
-      <a href="#top" data-scramble>Back to orbit ↑</a>
+      <span id="localTime"></span>
+      <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
     </div>
   </footer>
 
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
   <script src="js/data.js"></script>
   <script src="js/loader.js"></script>
   <script src="js/hero.js"></script>
-  <script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/" } }</script>
+  <script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.min.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/" } }</script>
   <script type="module" src="js/rocks.js"></script>
   <script type="module" src="js/why.js"></script>
   <script type="module" src="js/services.js"></script>
   <script src="js/sections.js"></script>
+  <script src="js/portal.js"></script>
+  <script src="js/booking.js"></script>
   <script src="js/footer.js"></script>
   <script src="js/main.js"></script>
   <script src="js/space.js"></script>

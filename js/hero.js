@@ -86,13 +86,20 @@ void main(){
 
   function sh(type, src) {
     const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s);
-    if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) console.error(gl.getShaderInfoLog(s));
     return s;
   }
   const prog = gl.createProgram();
   gl.attachShader(prog, sh(gl.VERTEX_SHADER, vert));
   gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, frag));
-  gl.linkProgram(prog); gl.useProgram(prog);
+  gl.linkProgram(prog);
+  // the graphics driver builds the sky in the background; asking for it early would freeze the page
+  const par = gl.getExtension('KHR_parallel_shader_compile');
+  const ready = () => !par || gl.getProgramParameter(prog, par.COMPLETION_STATUS_KHR);
+  (function wait() { ready() ? run() : setTimeout(wait, 40); })();
+
+  function run() {
+  if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) { hero.classList.add('no-gl'); return; }
+  gl.useProgram(prog);
   const buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf);
   gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
   const loc = gl.getAttribLocation(prog, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
@@ -132,9 +139,11 @@ void main(){
   new IntersectionObserver(([en]) => (inView = en.isIntersecting)).observe(hero);
 
   window.__heroParallax = m; // read by the rocks
-  const t0 = performance.now();
+  const t0 = performance.now(), slow = innerWidth < 701;
+  let odd = false;
   (function frame(now) {
     requestAnimationFrame(frame);
+    if (slow && (odd = !odd)) return;             // the sky drifts slowly: 30 frames a second is plenty on a phone
     m.x += (m.tx - m.x) * .03; m.y += (m.ty - m.y) * .03;
     if (!inView) return;
     gl.uniform2f(u.res, canvas.width, canvas.height);
@@ -144,4 +153,5 @@ void main(){
     gl.uniform1f(u.scroll, state.scroll);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
   })(t0);
+  }
 })();

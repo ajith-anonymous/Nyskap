@@ -13,10 +13,11 @@
     <li class="cx__card" id="${c.id}">
       <button type="button" data-i="${i}" data-cursor="Watch" aria-label="Watch ${c.client}: ${c.title}">
         <span class="cx__media"><video src="${D.media}video/${c.id}.mp4" poster="${D.media}video/${c.id}.jpg" width="1280" height="960" muted loop playsinline preload="none"></video></span>
-        <span class="cx__top"><span class="cx__client">${c.client}</span><span class="cx__result">${c.result}</span></span>
+        <span class="cx__top"><span class="cx__client">${c.client}</span></span>
         <span class="cx__title">${c.title}</span>
         <span class="cx__cat">${c.cat}</span>
       </button>
+      ${c.url ? `<a class="cx__visit" href="${c.url}" target="_blank" rel="noopener" aria-label="Visit the ${c.client} website">Visit the site <span aria-hidden="true">↗</span></a>` : ''}
     </li>`).join('') + `
     <li class="cx__card cx__card--you"><a href="index.html#contact"><span class="cx__media"><span class="cx__you">Your film<br>goes here</span></span>
       <span class="cx__top"><span class="cx__client">You</span><span class="cx__result" aria-hidden="true">↗</span></span>
@@ -36,7 +37,8 @@
     const f = c.id + (c.full ? '-full' : '');                                         // real films: 16:9, with sound, played once
     film.classList.toggle('film--wide', !!c.full); big.loop = !c.full; big.muted = !c.full;
     big.poster = `${D.media}video/${f}.jpg`; big.src = `${D.media}video/${f}.mp4`;
-    $('filmClient').textContent = c.client; $('filmTitle').textContent = c.title; $('filmMeta').textContent = `${c.cat} · ${c.result}`;
+    $('filmClient').textContent = c.client; $('filmTitle').textContent = c.title; $('filmMeta').textContent = c.cat;
+    $('filmVisit').hidden = !c.url; $('filmVisit').href = c.url || '#';
     if (!film.open) { film.showModal(); if (window.__lenis) window.__lenis.stop(); }
     run(); if (!still) play(big);
   }

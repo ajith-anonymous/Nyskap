@@ -3,10 +3,22 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Case studies — Nyskap</title>
+  <title>Case studies | Nyskap</title>
   <meta name="claude:search" content="Case studies page of a dark, space-themed digital studio website. A grid with three projects per row; each card plays a short silent film of the product and opens larger with its story and result." />
-  <meta name="description" content="Nyskap case studies: websites, SaaS, CRMs, ads and AI automations, each with a short film." />
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%230a0b0c%22/%3E%3Ccircle cx=%2232%22 cy=%2232%22 r=%229%22 fill=%22%23ecece7%22/%3E%3Cellipse cx=%2232%22 cy=%2232%22 rx=%2226%22 ry=%229%22 fill=%22none%22 stroke=%22%23ecece7%22 stroke-width=%223%22 transform=%22rotate(-28 32 32)%22/%3E%3C/svg%3E">
+  <meta name="description" content="Websites we designed and built for jewellers, property firms, a farmhouse stay and an automation company, each with a short film and a link to the live site.">
+  <link rel="icon" href="assets/img/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/img/icon-180.png">
+  <meta name="theme-color" content="#050d0f">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Nyskap">
+  <meta property="og:title" content="Case studies | Nyskap">
+  <meta property="og:description" content="Websites we designed and built for jewellers, property firms, a farmhouse stay and an automation company, each with a short film and a link to the live site.">
+  <meta property="og:image" content="assets/img/share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="We build systems that grow you. Nyskap Studio.">
+  <meta name="twitter:card" content="summary_large_image">
+  <noscript><style>.loader{display:none}body.is-loading{height:auto;overflow:auto}.nav__logo,.nav__brand,.reveal{opacity:1!important;transform:none!important}</style></noscript>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400..800&display=swap" rel="stylesheet">
@@ -81,19 +93,19 @@
   </header>
 
   <!-- full-screen menu -->
-  <div class="menu" id="menu" aria-label="Site menu" inert>
+  <div class="menu" id="menu" inert>
     <div class="menu__glow" aria-hidden="true"></div>
-    <nav class="menu__links">
+    <nav class="menu__links" aria-label="Site menu">
       <a href="services.html" class="menu__link"><span class="menu__num">01</span><span class="menu__txt" data-text="Services">Services</span></a>
       <a href="cases.html" class="menu__link" aria-current="page"><span class="menu__num">02</span><span class="menu__txt" data-text="Cases">Cases</span></a>
-      <a href="index.html#voices" class="menu__link"><span class="menu__num">03</span><span class="menu__txt" data-text="Voices">Voices</span></a>
+      <a href="index.html#approach" class="menu__link"><span class="menu__num">03</span><span class="menu__txt" data-text="Approach">Approach</span></a>
       <a href="index.html#faq" class="menu__link"><span class="menu__num">04</span><span class="menu__txt" data-text="FAQ">FAQ</span></a>
       <a href="index.html#contact" class="menu__link"><span class="menu__num">05</span><span class="menu__txt" data-text="Contact">Contact</span></a>
     </nav>
     <div class="menu__aside mono-up">
       <p>We build systems<br>that grow you.</p>
-      <p>Websites, AI automations,<br>SaaS, CRMs.</p>
-      <p class="menu__mail">hello@nyskap.studio</p>
+      <p>Websites, SaaS, CRMs,<br>AI automations, ads.</p>
+      <p class="menu__mail"><a href="mailto:nyskap2026@gmail.com">nyskap2026@gmail.com</a></p>
     </div>
   </div>
 
@@ -101,7 +113,7 @@
     <section class="phead section">
       <p class="label">Case studies</p>
       <h1 class="display">Every mission, <em>in motion</em></h1>
-      <p class="phead__text">Watch what we built. Open a film to see it large.</p>
+      <p class="phead__text">Websites we designed and built. Open a film to see it large, or visit the live site.</p>
       <p class="phead__note" id="cxNote"></p>
     </section>
 
@@ -113,6 +125,7 @@
       <div class="film__info">
         <div><p class="film__client" id="filmClient"></p><h2 class="film__title" id="filmTitle"></h2><p class="film__meta" id="filmMeta"></p></div>
         <div class="film__acts">
+          <a class="film__visit" id="filmVisit" target="_blank" rel="noopener">Visit the site <span aria-hidden="true">↗</span></a>
           <button type="button" class="circle-btn" id="filmPrev" aria-label="Previous case study">←</button>
           <button type="button" class="circle-btn" id="filmNext" aria-label="Next case study">→</button>
         </div>
@@ -127,32 +140,27 @@
     </section>
   </main>
 
-  <!-- FOOTER -->
+  <!-- FOOTER (same on every page; js/footer.js draws the name) -->
   <footer class="footer" id="footer">
     <div class="footer__top">
-      <div>
-        <p class="label">Nyskap Studio</p>
-        <p class="body-lg footer__lead">Websites, SaaS, CRMs, AI automations &amp; ads — engineered to compound.</p>
-      </div>
-      <div class="footer__cols mono-up">
-        <div><p class="label--mute">Explore</p><a href="services.html" data-scramble>Services</a><a href="cases.html" data-scramble>Cases</a><a href="index.html#faq" data-scramble>FAQ</a></div>
-        <div><p class="label--mute">Social</p><a href="#" data-scramble>Instagram</a><a href="#" data-scramble>LinkedIn</a><a href="#" data-scramble>Behance</a><a href="#" data-scramble>X / Twitter</a></div>
-        <div><p class="label--mute">Contact</p><a href="mailto:hello@nyskap.studio" data-scramble>hello@nyskap.studio</a><a href="index.html#contact" data-scramble>Start a project</a></div>
-      </div>
+      <p class="footer__lead">Websites, SaaS, CRMs, AI automations and ads that work as <em>one system.</em></p>
+      <nav class="footer__cols" id="footerCols" aria-label="Footer">
+        <div><p>Explore</p><a href="services.html">Services</a><a href="cases.html">Case studies</a><a href="index.html#approach">How we work</a><a href="index.html#faq">FAQ</a></div>
+        <div><p>Services</p><a href="services.html#ads">Ads</a><a href="services.html#ai-automations">AI Automations</a><a href="services.html#websites">Websites</a><a href="services.html#crms">CRMs</a><a href="services.html#saas">SaaS</a></div>
+        <div><p>Contact</p><a href="mailto:nyskap2026@gmail.com">nyskap2026@gmail.com</a><a href="index.html#contact">Start a project</a></div>
+      </nav>
     </div>
-    <div class="footer__name" id="footerName" aria-label="Nyskap">
-      <canvas class="footer__stars" id="footerStars"></canvas>
-      <div class="footer__word" id="footerWord"></div>
-    </div>
-    <div class="footer__bottom mono-up">
+    <button type="button" class="footer__name" id="footerName" aria-label="Nyskap. Press to send the light around the name.">
+      <span class="footer__word" aria-hidden="true">NYSKAP</span>
+      <canvas class="footer__cv" id="footerCv" aria-hidden="true"></canvas>
+    </button>
+    <div class="footer__bottom">
       <span>© 2026 Nyskap Studio</span>
-      <span class="hide-sm" id="localTime">—</span>
-      <a href="#top" data-scramble>Back to orbit ↑</a>
+      <span id="localTime"></span>
+      <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
     </div>
   </footer>
 
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
   <script src="js/data.js"></script>
   <script src="js/cases-page.js"></script>

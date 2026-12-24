@@ -1,23 +1,14 @@
 /* =========================================================
-   Global: smooth scroll, cursor, text scramble, reveals
+   Global: smooth scroll, cursor, hero intro, menu, reveals
    ========================================================= */
 (function () {
-  const hasGSAP = !!(window.gsap && window.ScrollTrigger);
-  if (hasGSAP) gsap.registerPlugin(ScrollTrigger);
-
   /* ---------- smooth scroll ---------- */
   let lenis = null;
   if (window.Lenis && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
     lenis = new Lenis({ lerp: .09, wheelMultiplier: 1 });
     lenis.stop();
     window.__lenis = lenis;
-    if (hasGSAP) {
-      lenis.on('scroll', ScrollTrigger.update);
-      gsap.ticker.add(t => lenis.raf(t * 1000));
-      gsap.ticker.lagSmoothing(0);
-    } else {
-      (function raf(t) { lenis.raf(t); requestAnimationFrame(raf); })();
-    }
+    requestAnimationFrame(function raf(t) { lenis.raf(t); requestAnimationFrame(raf); });
     document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
       if (a.closest('.menu')) return;
       const id = a.getAttribute('href'); if (id.length < 2) return;
@@ -28,7 +19,6 @@
 
   /* ---------- on loader finished ---------- */
   function start() {
-    hasGSAP && ScrollTrigger.refresh();
     heroIntro();
   }
   let started = false;
@@ -37,9 +27,14 @@
 
   /* ---------- cursor ---------- */
   const cur = document.getElementById('cursor'), label = document.getElementById('cursorLabel');
-  let cx = innerWidth / 2, cy = innerHeight / 2, tx = cx, ty = cy;
-  addEventListener('pointermove', e => { tx = e.clientX; ty = e.clientY; });
-  (function loop() { cx += (tx - cx) * .2; cy += (ty - cy) * .2; cur.style.transform = `translate(${cx}px, ${cy}px)`; requestAnimationFrame(loop); })();
+  if (matchMedia('(hover: hover)').matches) {
+    let cx = innerWidth / 2, cy = innerHeight / 2, tx = cx, ty = cy, on = false;
+    const loop = () => {
+      cx += (tx - cx) * .2; cy += (ty - cy) * .2; cur.style.transform = `translate(${cx}px, ${cy}px)`;
+      on = Math.abs(tx - cx) + Math.abs(ty - cy) > .1; if (on) requestAnimationFrame(loop);
+    };
+    addEventListener('pointermove', e => { tx = e.clientX; ty = e.clientY; cur.classList.add('is-live'); if (!on) { on = true; requestAnimationFrame(loop); } }, { passive: true });
+  }
   document.addEventListener('pointerover', e => {
     const t = e.target.closest('[data-cursor]');
     if (t) { cur.classList.add('is-big'); label.textContent = t.dataset.cursor; }
@@ -259,26 +254,6 @@
     });
   })();
 
-  /* ---------- text scramble on hover ---------- */
-  const GLYPHS = '!<>-_\\/[]{}—=+*^?#✦·01';
-  document.querySelectorAll('[data-scramble]').forEach(el => {
-    const original = el.textContent; let raf, running = false;
-    el.addEventListener('pointerenter', () => {
-      if (running) return; running = true;
-      let frame = 0; const len = original.length;
-      cancelAnimationFrame(raf);
-      (function tick() {
-        let out = '';
-        for (let i = 0; i < len; i++) {
-          const reveal = frame / 1.6 - i * .9;
-          out += original[i] === ' ' ? ' ' : reveal > 2 ? original[i] : GLYPHS[(Math.random() * GLYPHS.length) | 0];
-        }
-        el.textContent = out; frame++;
-        if (frame / 1.6 - len * .9 <= 2) raf = requestAnimationFrame(tick); else { el.textContent = original; running = false; }
-      })();
-    });
-  });
-
   /* ---------- reveal on scroll ---------- */
   const io = new IntersectionObserver(entries => entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); } }), { threshold: .15 });
   document.querySelectorAll('.reveal').forEach(el => io.observe(el));
@@ -288,10 +263,10 @@
   const onScroll = () => nav.classList.toggle('is-condensed', scrollY > (hero ? innerHeight * .5 : 24));
   addEventListener('scroll', onScroll, { passive: true }); onScroll();
 
-  /* ---------- local time in footer ---------- */
-  const lt = document.getElementById('localTime');
-  const tick = () => { lt.textContent = 'Local time ' + new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }); };
-  tick(); setInterval(tick, 30000);
+  /* ---------- the studio's clock in the footer ---------- */
+  const lt = document.getElementById('localTime'), B = window.NYSKAP.booking;
+  const tick = () => { lt.textContent = 'Studio time ' + new Date(Date.now() + B.utcOffset * 6e4).toISOString().slice(11, 16); };
+  tick(); setInterval(tick, 20000);
 
   // if the loader was skipped synchronously before we registered
   if (!document.getElementById('loader')) go();

@@ -8,3 +8,6 @@ node_modules/
 .claude/settings.local.json
 # Films live on Firebase Hosting; keep the originals in assets/video on your computer
 assets/video/*.mp4
+# made by tools/build.mjs
+dist/
+.vercel/
