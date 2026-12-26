@@ -32,32 +32,22 @@
   pInner.innerHTML = D.cases.map((c, i) => `<img src="${D.media}${c.img}" alt="" data-i="${i}" loading="lazy" style="clip-path:inset(100% 0 0 0)">`).join('');
   const imgs = [...pInner.querySelectorAll('img')];
   let pv = { x: innerWidth / 2, y: innerHeight / 2, tx: 0, ty: 0, s: 0, ts: 0, rot: 0 }, curCase = -1, z = 1;
-  // The row under the cursor opens, whether the cursor moved there or the page scrolled under it.
-  // Browsers only report the first case, so the last cursor position is checked again on every scroll.
-  const rows = [...list.querySelectorAll('.case')], at = { x: -1, y: -1 };
-  let near = false, queued = false;
-  function pick() {
-    queued = false;
-    const el = near && at.x >= 0 ? document.elementFromPoint(at.x, at.y) : null, li = el && el.closest('.case'), i = li ? rows.indexOf(li) : -1;
-    if (i >= 0) { pv.tx = at.x; pv.ty = at.y; if (pv.s < .05) { pv.x = at.x; pv.y = at.y; } wake(); }
-    if (i === curCase) return;
-    if (curCase >= 0) rows[curCase].classList.remove('is-over');
-    curCase = i; pv.ts = i < 0 ? 0 : 1; wake();
-    if (i < 0) return;
-    rows[i].classList.add('is-over');
-    const img = imgs[i]; img.style.zIndex = ++z;
-    img.animate([{ clipPath: 'inset(100% 0 0 0)', transform: 'scale(1.3)' }, { clipPath: 'inset(0% 0 0 0)', transform: 'scale(1)' }],
-      { duration: 700, easing: 'cubic-bezier(.16,1,.3,1)', fill: 'forwards' });
-  }
-  const look = () => { if (!queued && (near || curCase >= 0)) { queued = true; requestAnimationFrame(pick); } };
-  if (matchMedia('(hover: hover)').matches) {
-    new IntersectionObserver(es => { near = es[es.length - 1].isIntersecting; if (near) imgs.forEach(m => { m.loading = 'eager'; }); look(); }).observe(list);
-    addEventListener('pointermove', e => { if (e.pointerType !== 'touch') { at.x = e.clientX; at.y = e.clientY; look(); } }, { passive: true });
-    addEventListener('scroll', look, { passive: true });
-    document.documentElement.addEventListener('pointerleave', () => { at.x = -1; look(); });
-  }
+  list.addEventListener('pointermove', e => { pv.tx = e.clientX; pv.ty = e.clientY; });
+  list.querySelectorAll('.case').forEach(li => {
+    li.addEventListener('pointerenter', e => {
+      const i = +li.dataset.i; pv.ts = 1;
+      if (pv.s < .05) { pv.x = e.clientX; pv.y = e.clientY; }
+      if (i === curCase) return;
+      curCase = i;
+      const img = imgs[i]; img.style.zIndex = ++z;
+      img.animate([{ clipPath: 'inset(100% 0 0 0)', transform: 'scale(1.3)' }, { clipPath: 'inset(0% 0 0 0)', transform: 'scale(1)' }],
+        { duration: 700, easing: 'cubic-bezier(.16,1,.3,1)', fill: 'forwards' });
+    });
+  });
+  list.addEventListener('pointerleave', () => { pv.ts = 0; curCase = -1; });
   let pvOn = false;                                            // runs only while the preview is on the move
   const wake = () => { if (!pvOn) { pvOn = true; requestAnimationFrame(pvLoop); } };
+  if (matchMedia('(hover: hover)').matches) { list.addEventListener('pointermove', wake); list.addEventListener('pointerleave', wake); }
   function pvLoop() {
     if (pv.s < .004 && !pv.ts) { pv.s = 0; preview.style.opacity = 0; pvOn = false; return; }
     requestAnimationFrame(pvLoop);

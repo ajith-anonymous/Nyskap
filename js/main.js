@@ -277,6 +277,16 @@
   const io = new IntersectionObserver(entries => entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); } }), { threshold: .15 });
   document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 
+  /* ---------- nav condenses after the hero ---------- */
+  const nav = document.getElementById('nav');
+  const onScroll = () => nav.classList.toggle('is-condensed', scrollY > (hero ? innerHeight * .5 : 24));
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+  /* ---------- the studio's clock in the footer ---------- */
+  const lt = document.getElementById('localTime'), B = window.NYSKAP.booking;
+  const tick = () => { lt.textContent = 'Studio time ' + new Date(Date.now() + B.utcOffset * 6e4).toISOString().slice(11, 16); };
+  tick(); setInterval(tick, 20000);
+
   // if the loader was skipped synchronously before we registered
   if (!document.getElementById('loader')) go();
 })();

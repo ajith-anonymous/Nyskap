@@ -6,8 +6,8 @@
   <title>Services | Nyskap</title>
   <meta name="claude:search" content="Services page of a dark, space-themed digital studio website. Explains ads, AI automations, websites, CRMs and SaaS one by one: what is included, the three steps, who it suits, timing and tools, beside a slowly turning 3D object for each." />
   <meta name="description" content="Ads, AI automations, websites, CRMs and SaaS in plain words: what you get, how it goes and how long it takes.">
-  <link rel="icon" href="assets/img/icon.svg?v=2" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="assets/img/icon-180.png?v=2">
+  <link rel="icon" href="assets/img/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/img/icon-180.png">
   <meta name="theme-color" content="#050d0f">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Nyskap">
@@ -39,20 +39,22 @@
   <div class="cursor" id="cursor"><span class="cursor__label" id="cursorLabel"></span></div>
 
   <header class="nav" id="nav">
-    <span class="nav__glass" aria-hidden="true"></span>
     <a href="index.html#top" class="nav__home" aria-label="Nyskap home">
       <span class="nav__logo">
-        <svg viewBox="96 226 844 572" aria-hidden="true"><g transform="rotate(-22 512 512)"><ellipse cx="512" cy="512" rx="410" ry="226.4" fill="none" stroke="currentColor" stroke-width="33"/></g><circle cx="892" cy="358.5" r="39" fill="currentColor"/><path fill="currentColor" d="M368.5 368.5h82L573.5 532V368.5h82v287h-82L450.5 492v163.5h-82z"/></svg>
+        <svg viewBox="0 0 64 64" aria-hidden="true">
+          <circle cx="32" cy="32" r="9" fill="currentColor"/>
+          <ellipse cx="32" cy="32" rx="28" ry="10" fill="none" stroke="currentColor" stroke-width="3" transform="rotate(-28 32 32)"/>
+          <circle cx="55" cy="19" r="3.4" fill="currentColor"/>
+        </svg>
       </span>
       <span class="nav__brand mono-up td" id="navBrand"><span class="nav__brand-name">Nyskap</span><span>Studio</span></span>
     </a>
     <div class="nav__right" data-split>
-      <nav class="nav__links" aria-label="Main"></nav><!-- js/nav.js -->
-      <a href="index.html#contact" class="nav__cta"><span>Start a project</span><i aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M2 8h11M8.5 3.5 13 8l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></i></a>
-      <button class="nav__burger" id="navBurger" type="button" aria-expanded="false" aria-controls="menu">
+      <span class="sl nav__cta"><a href="index.html#contact" class="tape mono-up">Start a project</a></span>
+      <span class="sl"><button class="nav__burger" id="navBurger" type="button" aria-expanded="false" aria-controls="menu">
         <span class="nav__burger-label mono-up" data-open="Menu" data-close="Close"><span>Menu</span></span>
         <span class="nav__burger-lines" aria-hidden="true"><i></i><i></i></span>
-      </button>
+      </button></span>
     </div>
   </header>
 
@@ -112,6 +114,7 @@
     </button>
     <div class="footer__bottom">
       <span>© 2026 Nyskap Studio</span>
+      <span id="localTime"></span>
       <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
     </div>
   </footer>
@@ -120,7 +123,6 @@
   <script src="js/data.js"></script>
   <script type="module" src="js/services-page.js"></script>
   <script src="js/footer.js"></script>
-  <script src="js/nav.js"></script>
   <script src="js/main.js"></script>
   <script src="js/space.js"></script>
 </body>
