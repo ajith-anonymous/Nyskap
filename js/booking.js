@@ -2,8 +2,8 @@
    BOOKING — pick a day, pick a time, send the request
    Hours and time zone: js/data.js (booking). Times are shown in the visitor's
    own time zone. Sending is shared with the message form (NYSKAP.send):
-   with forms.endpoint set in js/data.js it posts the request there; without
-   it, the visitor's email app opens with everything written out. Nothing ever
+   it posts to forms.endpoint (js/data.js). If that does not go through, the visitor
+   gets the message ready to send from Gmail, their email app, or as a copy. Nothing ever
    claims to be sent or booked when it is not.
    ========================================================= */
 (function () {
@@ -18,10 +18,10 @@
       try {
         const r = await fetch(to, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ kind, subject, message: text, email }), signal: AbortSignal.timeout ? AbortSignal.timeout(12000) : undefined });
         if (r.ok) return { sent: true, link };
-      } catch { /* offline or refused: the email app is the way out */ }
+      } catch { /* offline or refused: see below */ }
     }
-    location.href = link;
-    return { sent: false, link };
+    const gmail = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(B.email)}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(text)}`;
+    return { sent: false, link, gmail };
   };
   // "Copy" buttons of both forms
   const copy = async (b, text, el) => {
@@ -117,10 +117,10 @@
       `Studio time: ${fmt(there, { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' })}, ${hh(there.getUTCHours())}:${hh(there.getUTCMinutes())}`,
       `Name: ${f.get('name').trim()}`, `Email: ${f.get('email').trim()}`, need && `Interested in: ${need}`, note && `About: ${note}`].filter((l, i) => l || i === 1).join('\n');
     const r = await window.NYSKAP.send({ kind: 'call', subject: `Discovery call: ${longDay(slot)}, ${time(slot)}`, text, email: f.get('email').trim() });
-    $('bkMail').href = r.link; $('bkText').textContent = text;
-    $('bkDone').textContent = r.sent ? 'Request received' : 'One last step: press send';
-    $('bkLead').textContent = r.sent ? 'We reply within one business day to confirm the time.' : 'Your email app should now be open with this request written out. Once you send it, we reply to confirm the time.';
-    $('bkMail').hidden = $('bkCopy').hidden = r.sent;
+    $('bkMail').href = r.link; if (r.gmail) $('bkGmail').href = r.gmail; $('bkText').textContent = text;
+    $('bkDone').textContent = r.sent ? 'Request received' : 'One last step: send it to us';
+    $('bkLead').textContent = r.sent ? 'We reply within one business day to confirm the time.' : 'Your request is written out and ready. Send it from Gmail or your email app, and we reply to confirm the time.';
+    $('bkGmail').hidden = $('bkMail').hidden = $('bkCopy').hidden = r.sent;
   }
   $('bkForm').addEventListener('submit', async e => {
     e.preventDefault();

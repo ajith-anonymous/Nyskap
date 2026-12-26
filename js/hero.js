@@ -133,7 +133,8 @@ void main(){
   addEventListener('nyskap:reveal', start);
   addEventListener('nyskap:loaded', start);
   if (window.__nyskapLoaded || !document.getElementById('loader')) start();
-  addEventListener('scroll', () => { state.scroll = Math.min(1, scrollY / hero.offsetHeight); }, { passive: true });
+  let tall = hero.offsetHeight; addEventListener('resize', () => { tall = hero.offsetHeight; });   // asking for it on every scroll step would stall the page
+  addEventListener('scroll', () => { state.scroll = Math.min(1, scrollY / tall); }, { passive: true });
 
   let inView = true;
   new IntersectionObserver(([en]) => (inView = en.isIntersecting)).observe(hero);

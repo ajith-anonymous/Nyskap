@@ -23,6 +23,11 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400..800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css" />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.min.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/" } }</script>
+  <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.min.js">
+  <link rel="modulepreload" href="js/studio.js">
+  <link rel="modulepreload" href="js/objects.js">
   <script type="application/ld+json">{ "@context": "https://schema.org", "@type": "ProfessionalService", "name": "Nyskap Studio", "email": "nyskap2026@gmail.com", "description": "Studio that builds websites, SaaS, CRMs, AI automations and ads.", "makesOffer": [ { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Ads" } }, { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "AI automations" } }, { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Websites" } }, { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "CRMs" } }, { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "SaaS" } } ] }</script>
 </head>
 <body class="is-loading">
@@ -30,49 +35,6 @@
   <canvas class="space" id="space" aria-hidden="true"></canvas>
   <div class="space-glow" id="spaceGlow" aria-hidden="true"></div>
 
-  <!-- Shared SVG filters -->
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-    <filter id="grain-edge" x="-5%" y="-5%" width="110%" height="110%">
-      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="3" result="noise"/>
-      <feDisplacementMap in="SourceGraphic" in2="noise" scale="6" xChannelSelector="R" yChannelSelector="G"/>
-    </filter>
-    <filter id="grain-soft" x="-2%" y="-5%" width="104%" height="110%">
-      <feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" seed="9" result="noise"/>
-      <feDisplacementMap in="SourceGraphic" in2="noise" scale="3" xChannelSelector="R" yChannelSelector="G"/>
-    </filter>
-    <!-- ink-bleed text distortion (rounded, slightly wobbly letterforms) -->
-    <filter id="td-sm" x="0" y="0" width="100%" height="100%">
-      <feTurbulence type="turbulence" baseFrequency="0.08" numOctaves="2" result="t1"/>
-      <feDisplacementMap in="SourceGraphic" in2="t1" scale="0.6" xChannelSelector="R" yChannelSelector="G" result="d1"/>
-      <feGaussianBlur in="d1" stdDeviation="0.3" result="b"/>
-      <feColorMatrix in="b" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 4 -2" result="r"/>
-      <feComposite in="SourceGraphic" in2="r" operator="over" result="c"/>
-      <feTurbulence type="turbulence" baseFrequency="1.8" numOctaves="2" result="t2"/>
-      <feDisplacementMap in="c" in2="t2" scale="0.6" xChannelSelector="R" yChannelSelector="G"/>
-    </filter>
-    <filter id="td-md" x="-2%" y="-8%" width="104%" height="120%">
-      <feTurbulence type="turbulence" baseFrequency="0.04" numOctaves="2" result="t1"/>
-      <feDisplacementMap in="SourceGraphic" in2="t1" scale="1.2" xChannelSelector="R" yChannelSelector="G" result="d1"/>
-      <feGaussianBlur in="d1" stdDeviation="0.6" result="b"/>
-      <feColorMatrix in="b" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 4 -2" result="r"/>
-      <feComposite in="SourceGraphic" in2="r" operator="atop" result="c"/>
-      <feTurbulence type="turbulence" baseFrequency="1.2" numOctaves="2" result="t2"/>
-      <feDisplacementMap in="c" in2="t2" scale="1.2" xChannelSelector="R" yChannelSelector="G"/>
-    </filter>
-    <filter id="td-lg" x="0" y="0" width="100%" height="100%">
-      <feTurbulence type="turbulence" baseFrequency="0.02" numOctaves="2" result="t1"/>
-      <feDisplacementMap in="SourceGraphic" in2="t1" scale="2.3" xChannelSelector="R" yChannelSelector="G" result="d1"/>
-      <feGaussianBlur in="d1" stdDeviation="2" result="b"/>
-      <feColorMatrix in="b" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 4 -2" result="r"/>
-      <feComposite in="SourceGraphic" in2="r" operator="atop" result="c"/>
-      <feTurbulence type="turbulence" baseFrequency="0.9" numOctaves="2" result="t2"/>
-      <feDisplacementMap in="c" in2="t2" scale="2.3" xChannelSelector="R" yChannelSelector="G"/>
-    </filter>
-    <filter id="pen-ink">
-      <feTurbulence type="fractalNoise" baseFrequency="0.7" numOctaves="1" result="n"/>
-      <feDisplacementMap in="SourceGraphic" in2="n" scale="1.6"/>
-    </filter>
-  </svg>
 
   <!-- =========================================================
        PHASE 1 — LOADER (signature + space warp)
@@ -82,7 +44,7 @@
     <div class="loader__sig">
       <svg id="signature" aria-hidden="true" viewBox="0 0 900 380" class="sig-svg">
         <g class="sig-skew" transform="translate(64 0) skewX(-11)">
-        <g class="sig-pens" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" filter="url(#pen-ink)">
+        <g class="sig-pens" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
           <!-- N -->
           <path class="sig-pen" d="M 58 268 C 70 244, 88 172, 104 112 C 110 90, 123 86, 128 104 C 142 160, 168 226, 186 258 C 192 270, 205 269, 208 254 C 219 200, 229 140, 241 96 C 245 82, 256 79, 264 92"/>
           <!-- yskap (one continuous stroke) -->
@@ -343,11 +305,12 @@
           </form>
 
           <div class="bk__step" data-step="sent" hidden>
-            <h3 class="bk__title" tabindex="-1" id="bkDone">One last step: press send</h3>
-            <p class="bk__lead" id="bkLead">Your email app should now be open with this request written out. Once you send it, we reply to confirm the time.</p>
+            <h3 class="bk__title" tabindex="-1" id="bkDone">One last step: send it to us</h3>
+            <p class="bk__lead" id="bkLead">Your request is written out and ready. Send it from Gmail or your email app, and we reply to confirm the time.</p>
             <pre class="bk__text" id="bkText"></pre>
             <div class="bk__acts">
-              <a class="btn-launch" id="bkMail" href="mailto:nyskap2026@gmail.com"><span class="btn-launch__text">Open email again</span><span class="btn-launch__icon" aria-hidden="true">↗</span></a>
+              <a class="btn-launch" id="bkGmail" href="https://mail.google.com/" target="_blank" rel="noopener"><span class="btn-launch__text">Send with Gmail</span><span class="btn-launch__icon" aria-hidden="true">↗</span></a>
+              <a class="bk__link" id="bkMail" href="mailto:nyskap2026@gmail.com">Use my email app</a>
               <button type="button" class="bk__link" id="bkCopy">Copy the details</button>
               <button type="button" class="bk__link" data-back>Change time</button>
             </div>
@@ -383,7 +346,7 @@
             <label class="field"><span class="field__label">Tell us about it</span><textarea name="message" rows="4" required placeholder="Goals, timeline, links…"></textarea></label>
             <button class="btn-launch" type="submit"><span class="btn-launch__text">Send message</span><span class="btn-launch__icon" aria-hidden="true">↗</span></button>
             <p class="form__status" id="formStatus" role="status"></p>
-            <div class="bk__acts" id="msgActs" hidden><a class="bk__link" id="msgMail" href="mailto:nyskap2026@gmail.com">Open email again</a><button type="button" class="bk__link" id="msgCopy">Copy the message</button></div>
+            <div class="bk__acts" id="msgActs" hidden><a class="btn-launch" id="msgGmail" href="https://mail.google.com/" target="_blank" rel="noopener"><span class="btn-launch__text">Send with Gmail</span><span class="btn-launch__icon" aria-hidden="true">↗</span></a><a class="bk__link" id="msgMail" href="mailto:nyskap2026@gmail.com">Use my email app</a><button type="button" class="bk__link" id="msgCopy">Copy the message</button></div>
           </form>
         </div>
       </div>
@@ -423,7 +386,6 @@
   <script src="js/data.js"></script>
   <script src="js/loader.js"></script>
   <script src="js/hero.js"></script>
-  <script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.min.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/" } }</script>
   <script type="module" src="js/rocks.js"></script>
   <script type="module" src="js/why.js"></script>
   <script type="module" src="js/services.js"></script>

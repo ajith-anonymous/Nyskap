@@ -51,7 +51,7 @@ window.NYSKAP = {
       id: 'websites', lead: 'We design and build sites that load fast, look like nobody else and lead people to one clear action: buy, book or get in touch.',
       get: ['Design made for your brand, not a template', 'Copy and page structure that lead to an action', 'A build that is quick on every phone', 'An editor your team can use without us'],
       steps: [['Plan', 'We agree on who the site is for and what it must make them do.'], ['Design', 'You see real pages early and shape them with us.'], ['Build', 'We develop, test, launch and hand over the keys.']],
-      fit: 'Businesses whose site looks dated, loads slowly or brings no enquiries.', time: '4–8 weeks for most sites', tools: 'Shopify, Webflow, Next.js',
+      fit: 'Businesses whose site looks dated, loads slowly or brings no enquiries.', time: '4–8 days for most sites', tools: 'Shopify, Webflow, Next.js',
     },
     {
       name: 'CRMs', desc: 'One place for every lead, chat and deal, set up around how your team already sells.',
@@ -61,7 +61,7 @@ window.NYSKAP = {
       id: 'crms', lead: 'A CRM is the one place where every lead, chat and deal lives. We set it up around how you already sell, so nothing gets lost and people actually use it.',
       get: ['A sales pipeline that matches your real steps', 'Old spreadsheets cleaned up and moved in', 'Follow-ups that go out without anyone remembering', 'Training, so the whole team starts together'],
       steps: [['Listen', 'We sit with the people who sell and note how a deal really moves.'], ['Set up', 'We build the pipeline, bring in your data and connect your forms and inbox.'], ['Settle in', 'We train the team and adjust it over the first weeks.']],
-      fit: 'Teams running sales from spreadsheets, chats and memory.', time: '8–16 weeks for a custom CRM', tools: 'HubSpot, custom builds, forms, WhatsApp',
+      fit: 'Teams running sales from spreadsheets, chats and memory.', time: '1–2 weeks for a custom CRM', tools: 'HubSpot, custom builds, forms, WhatsApp',
     },
     {
       name: 'SaaS', desc: 'Your product idea turned into software people can sign up for, use and pay for.',
@@ -71,7 +71,7 @@ window.NYSKAP = {
       id: 'saas', lead: 'You have a product idea. We turn it into software people can sign up for, use and pay for, starting with the smallest version worth launching.',
       get: ['Product design and a clickable prototype', 'A working app with accounts and billing', 'A dashboard to see how people use it', 'A plan for what to build next'],
       steps: [['Shape', 'We cut the idea down to the one job it must do well.'], ['Prototype', 'You click through it and show it to users before we write code.'], ['Ship', 'We build, launch and keep improving with real feedback.']],
-      fit: 'Founders going from idea to first paying users.', time: '8–16 weeks for a first version', tools: 'Next.js, Stripe, cloud hosting, analytics',
+      fit: 'Founders going from idea to first paying users.', time: '1–2 weeks for a first version', tools: 'Next.js, Stripe, cloud hosting, analytics',
     },
   ],
 
@@ -102,7 +102,7 @@ window.NYSKAP = {
   // weekdays: 1 = Monday ... 5 = Friday. Visitors see the times in their own time zone.
   booking: { email: 'nyskap2026@gmail.com', minutes: 15, utcOffset: 330, weekdays: [1, 2, 3, 4, 5], times: ['10:30', '12:00', '15:00', '17:30'], daysAhead: 60 },
 
-  // Where the two contact forms send. Empty = they open the visitor's email app with everything written out.
+  // Where the two contact forms send. Empty = the visitor sends it from their own Gmail or email app, with everything written out.
   // Put the address of a form service here (it receives a JSON POST) and they send by themselves.
   forms: { endpoint: '/api/contact' },
 
@@ -111,7 +111,7 @@ window.NYSKAP = {
 
   faqs: [
     { q: 'What does Nyskap do?', a: 'We design and build websites, SaaS products and CRMs, set up AI automations and run ads. You can take one of these on its own, or have us connect them into one system.' },
-    { q: 'How long does a typical project take?', a: 'Marketing websites usually take 4–8 weeks. SaaS MVPs and custom CRMs run 8–16 weeks. Ads and automations can start within a week of kickoff.' },
+    { q: 'How long does a typical project take?', a: 'Websites usually take 4–8 days. SaaS MVPs and custom CRMs take 1–2 weeks. Ads and automations can start within a week of kickoff.' },
     { q: 'How do you price projects?', a: 'Fixed-scope projects are quoted up front after a short discovery call. Ongoing work like ads or automation retainers is billed monthly.' },
     { q: 'Do you work with early-stage startups?', a: 'Yes. We can take you from an idea to a first version people can use, then keep improving it with you.' },
     { q: 'Can you work with our existing team and tools?', a: 'Yes. We work with what you already use, such as Shopify, Webflow, HubSpot, Notion and Slack, and hand over clean documentation.' },

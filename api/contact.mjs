@@ -4,7 +4,7 @@
      RESEND_API_KEY   needed. From resend.com, signed up with the address that receives the mail
      CONTACT_TO       optional. Who receives the messages
      CONTACT_FROM     optional. A sender on your own domain, once it is verified at Resend
-   Any answer other than 200 makes the site open the visitor's email app instead, so no message is lost.
+   Any answer other than 200 makes the site offer Gmail, the email app or a copy instead, so no message is lost.
    ========================================================= */
 const say = (status, message) => Response.json({ message }, { status });
 const line = (v, max) => String(v ?? '').replace(/[\r\n]+/g, ' ').trim().slice(0, max);

@@ -231,7 +231,8 @@ addEventListener('nyskap:loaded', begin);
 if (window.__nyskapLoaded || !document.getElementById('loader')) target = 1;
 
 let scrollP = 0;
-addEventListener('scroll', () => { scrollP = Math.min(1, scrollY / hero.offsetHeight); }, { passive: true });
+let tall = hero.offsetHeight; addEventListener('resize', () => { tall = hero.offsetHeight; });
+addEventListener('scroll', () => { scrollP = Math.min(1, scrollY / tall); }, { passive: true });
 let inView = true;
 new IntersectionObserver(([e]) => (inView = e.isIntersecting)).observe(hero);
 

@@ -36,25 +36,27 @@ function select(i) {
   [rows, panels, dashes].forEach(set => set.forEach((el, k) => el.classList.toggle('is-on', k === i)));
   rows.forEach((r, k) => r.setAttribute('aria-pressed', String(k === i)));
 }
-const travel = () => wrap.offsetHeight - innerHeight;
+let top = 0, travel = 1;                                    // measured when the page changes size, not while it scrolls
+function measure() { top = wrap.getBoundingClientRect().top + scrollY; travel = wrap.offsetHeight - innerHeight; onScroll(); }
+const filled = [];
 function onScroll() {
-  const p = Math.min(.9999, Math.max(0, -wrap.getBoundingClientRect().top / travel())) * N;
-  dashes.forEach((d, k) => d.style.setProperty('--p', Math.min(1, Math.max(0, p - k)).toFixed(3)));
+  const p = Math.min(.9999, Math.max(0, (scrollY - top) / travel)) * N;
+  dashes.forEach((d, k) => { const v = Math.min(1, Math.max(0, p - k)).toFixed(3); if (v !== filled[k]) d.style.setProperty('--p', filled[k] = v); });
   if (hovered < 0) select(Math.floor(p));
 }
 addEventListener('scroll', onScroll, { passive: true });
-addEventListener('resize', onScroll);
+addEventListener('resize', measure);
 rows.forEach((r, i) => {
   if (matchMedia('(hover: hover)').matches) {
     r.addEventListener('pointerenter', () => { hovered = i; select(i); });
     r.addEventListener('pointerleave', () => { hovered = -1; onScroll(); });
   }
   r.addEventListener('click', () => {
-    const y = wrap.getBoundingClientRect().top + scrollY + (i + .4) / N * travel();
-    window.__lenis ? window.__lenis.scrollTo(y, { duration: 1.2 }) : scrollTo({ top: y, behavior: reduced ? 'auto' : 'smooth' });
+    const y = top + (i + .4) / N * travel;
+    window.__lenis ? window.__lenis.scrollTo(y, { duration: .7 }) : scrollTo({ top: y, behavior: reduced ? 'auto' : 'smooth' });
   });
 });
-onScroll();
+measure(); new ResizeObserver(measure).observe(document.body);
 
 showObjects({
   canvas, holder: show, near: wrap, current: () => current,

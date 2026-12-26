@@ -29,45 +29,6 @@
   <canvas class="space" id="space" aria-hidden="true"></canvas>
   <div class="space-glow" id="spaceGlow" aria-hidden="true"></div>
 
-  <!-- Shared SVG filters -->
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-    <filter id="grain-edge" x="-5%" y="-5%" width="110%" height="110%">
-      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="3" result="noise"/>
-      <feDisplacementMap in="SourceGraphic" in2="noise" scale="6" xChannelSelector="R" yChannelSelector="G"/>
-    </filter>
-    <filter id="grain-soft" x="-2%" y="-5%" width="104%" height="110%">
-      <feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" seed="9" result="noise"/>
-      <feDisplacementMap in="SourceGraphic" in2="noise" scale="3" xChannelSelector="R" yChannelSelector="G"/>
-    </filter>
-    <!-- ink-bleed text distortion (rounded, slightly wobbly letterforms) -->
-    <filter id="td-sm" x="0" y="0" width="100%" height="100%">
-      <feTurbulence type="turbulence" baseFrequency="0.08" numOctaves="2" result="t1"/>
-      <feDisplacementMap in="SourceGraphic" in2="t1" scale="0.6" xChannelSelector="R" yChannelSelector="G" result="d1"/>
-      <feGaussianBlur in="d1" stdDeviation="0.3" result="b"/>
-      <feColorMatrix in="b" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 4 -2" result="r"/>
-      <feComposite in="SourceGraphic" in2="r" operator="over" result="c"/>
-      <feTurbulence type="turbulence" baseFrequency="1.8" numOctaves="2" result="t2"/>
-      <feDisplacementMap in="c" in2="t2" scale="0.6" xChannelSelector="R" yChannelSelector="G"/>
-    </filter>
-    <filter id="td-md" x="-2%" y="-8%" width="104%" height="120%">
-      <feTurbulence type="turbulence" baseFrequency="0.04" numOctaves="2" result="t1"/>
-      <feDisplacementMap in="SourceGraphic" in2="t1" scale="1.2" xChannelSelector="R" yChannelSelector="G" result="d1"/>
-      <feGaussianBlur in="d1" stdDeviation="0.6" result="b"/>
-      <feColorMatrix in="b" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 4 -2" result="r"/>
-      <feComposite in="SourceGraphic" in2="r" operator="atop" result="c"/>
-      <feTurbulence type="turbulence" baseFrequency="1.2" numOctaves="2" result="t2"/>
-      <feDisplacementMap in="c" in2="t2" scale="1.2" xChannelSelector="R" yChannelSelector="G"/>
-    </filter>
-    <filter id="td-lg" x="0" y="0" width="100%" height="100%">
-      <feTurbulence type="turbulence" baseFrequency="0.02" numOctaves="2" result="t1"/>
-      <feDisplacementMap in="SourceGraphic" in2="t1" scale="2.3" xChannelSelector="R" yChannelSelector="G" result="d1"/>
-      <feGaussianBlur in="d1" stdDeviation="2" result="b"/>
-      <feColorMatrix in="b" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 4 -2" result="r"/>
-      <feComposite in="SourceGraphic" in2="r" operator="atop" result="c"/>
-      <feTurbulence type="turbulence" baseFrequency="0.9" numOctaves="2" result="t2"/>
-      <feDisplacementMap in="c" in2="t2" scale="2.3" xChannelSelector="R" yChannelSelector="G"/>
-    </filter>
-  </svg>
 
   <!-- Custom cursor -->
   <div class="cursor" id="cursor"><span class="cursor__label" id="cursorLabel"></span></div>

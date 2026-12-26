@@ -26,7 +26,7 @@
 
   function build() {
     const phone = innerWidth < 701;
-    dpr = Math.min(devicePixelRatio || 1, phone ? 1.5 : 2);
+    dpr = Math.min(devicePixelRatio || 1, 1.5);
     W = innerWidth; H = innerHeight;
     cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
     cv.style.width = W + 'px'; cv.style.height = H + 'px';
@@ -38,8 +38,8 @@
         x: Math.random() * W, y: Math.random() * H,
         r: rnd(L.size[0], L.size[1]), a: rnd(L.alpha[0], L.alpha[1]),
         tw: rnd(0.6, 2.2), ph: Math.random() * 6.28,
-        c: TINTS[(Math.random() * TINTS.length) | 0],
-      })),
+        c: `rgb(${TINTS[(Math.random() * TINTS.length) | 0]})`,
+      })).sort((a, b) => (a.c < b.c ? -1 : 1)),
     }));
   }
 
@@ -71,8 +71,9 @@
     footer: ['152,70%,50%', '205,55%,50%'],
   };
   const sections = Object.keys(TONES).map(id => document.getElementById(id)).filter(Boolean);
-  let tone = '', skyIn = 0, tops = [], measured = -1e9;
-  const measure = now => { measured = now; tops = sections.map(s => s.getBoundingClientRect().top + scrollY); };   // a few times a second, not every frame
+  let tone = '', skyIn = -1, tops = [], measured = -1e9, hh = 1, on = 0;
+  if (glow) glow.innerHTML = '<i></i><i></i>';
+  const measure = now => { measured = now; hh = hero ? hero.offsetHeight : innerHeight; tops = sections.map(s => s.getBoundingClientRect().top + scrollY); };   // a few times a second, not every frame
   function updateTone(now) {
     if (!glow) return;
     if (now - measured > 600) measure(now);
@@ -81,13 +82,14 @@
     sections.forEach((s, i) => { if (tops[i] <= mid) cur = s.id; });
     if (cur !== tone) {
       tone = cur;
-      glow.style.setProperty('--g1', `hsla(${TONES[cur][0]},.22)`);
-      glow.style.setProperty('--g2', `hsla(${TONES[cur][1]},.16)`);
+      const was = glow.children[on], now = glow.children[on = 1 - on];
+      now.style.setProperty('--g1', `hsla(${TONES[cur][0]},.22)`);
+      now.style.setProperty('--g2', `hsla(${TONES[cur][1]},.16)`);
+      was.classList.remove('is-on'); now.classList.add('is-on');
     }
     // the hero dissolves at its bottom edge, so the shared sky must be there as soon as scrolling starts
-    const hh = hero ? hero.offsetHeight : innerHeight;
     const k = hero ? Math.min(1, Math.max(0, scrollY / (hh * 0.22))) : 1;
-    if (Math.abs(k - skyIn) > 0.001 || (k === 0) !== (skyIn === 0)) document.documentElement.style.setProperty('--space-in', k.toFixed(3));
+    if (k !== skyIn) cv.style.opacity = glow.style.opacity = k.toFixed(3);
     skyIn = k;
   }
 
@@ -95,7 +97,7 @@
   const phone = innerWidth < 701;
   function frame(now) {
     if (running) requestAnimationFrame(frame);
-    if (phone && scrollY === lastY && now - last < 30) return;      // resting on a phone: half the frames
+    if (now - last < (phone && scrollY === lastY ? 30 : 24)) return;      // far stars move slowly: the content above gets the time
     const dt = Math.min(64, now - last); last = now; lastY = scrollY;
     updateTone(now);
     if (skyIn > 0.001) draw(now, dt);
@@ -104,13 +106,14 @@
   function draw(now, dt) {
     ctx.clearRect(0, 0, W, H);
     const t = now / 1000;
+    let tint = '';
     for (const L of layers) {
       const off = (scrollY * L.speed) % H;
       for (const s of L.stars) {
         let y = s.y - off; if (y < 0) y += H;
         const tw = reduced ? 1 : 0.65 + 0.35 * Math.sin(t * s.tw + s.ph);
         ctx.globalAlpha = s.a * tw;
-        ctx.fillStyle = `rgb(${s.c})`;
+        if (tint !== s.c) ctx.fillStyle = tint = s.c;
         if (s.r < 1) { ctx.fillRect(s.x - s.r * .9, y - s.r * .9, s.r * 1.8, s.r * 1.8); continue; }   // dust: too small to see a corner
         ctx.beginPath(); ctx.arc(s.x, y, s.r, 0, 6.283); ctx.fill();
         if (s.r > 1.5) {                                      // soft halo on the brightest

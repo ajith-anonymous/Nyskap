@@ -113,7 +113,7 @@ export function showObjects({ canvas, holder, current, frame, near = holder }) {
   function resize() {
     if (!gl) return;
     const w = box.clientWidth, h = box.clientHeight;
-    gl.renderer.setPixelRatio(Math.min(devicePixelRatio || 1, innerWidth < 701 ? 1.5 : 2));
+    gl.renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 1.5));
     gl.renderer.setSize(w, h, false);
     // world units: the card is 2 tall; the object sits a little above the middle
     gl.camera.aspect = w / h; gl.camera.position.z = 1 / Math.tan(gl.camera.fov * Math.PI / 360); gl.camera.updateProjectionMatrix();
@@ -130,16 +130,15 @@ export function showObjects({ canvas, holder, current, frame, near = holder }) {
     time += reduced ? 0 : dt;
     const e = snap ? 1 : 1 - Math.exp(-dt * 4);
     mouse.sx += (mouse.x - mouse.sx) * e; mouse.sy += (mouse.y - mouse.sy) * e;
-    const busy = gl.objs.some((o, i) => i !== on && o.k > .35);
     gl.objs.forEach((o, i) => {
-      const to = i === on ? (busy && !snap ? o.k : 1) : 0;   // the old one leaves before the new one arrives
-      o.k += (to - o.k) * (snap ? 1 : 1 - Math.exp(-dt * (to ? 3.6 : 9)));
+      const to = i === on ? 1 : 0;
+      o.k += (to - o.k) * (snap ? 1 : 1 - Math.exp(-dt * (to ? 8 : 16)));
       o.g.visible = o.k > .01;
       if (!o.g.visible) return;
       const away = reduced ? 0 : 1 - o.k;
       o.g.position.set(gl.at[0], gl.at[1] + (reduced ? 0 : Math.sin(time * .7) * .018), 0);
       o.g.scale.setScalar(size * (.84 + .16 * o.k));
-      o.g.rotation.set(o.rest[0] + Math.sin(time * .45) * .12 + mouse.sy * .7, o.rest[1] + Math.sin(time * .35) * .45 + mouse.sx * 1.1 + away * 1.3, o.rest[2]);
+      o.g.rotation.set(o.rest[0] + Math.sin(time * .45) * .12 + mouse.sy * .7, o.rest[1] + Math.sin(time * .35) * .45 + mouse.sx * 1.1 + away * .7, o.rest[2]);
       const { eyes, lift } = o.g.userData;                    // tiny signs of life: the bot blinks, the arrow rises
       if (eyes) eyes.scale.y = time % 4.2 > 4.05 ? .12 : 1;
       if (lift) lift.position.y = -.12 + Math.sin(time * 1.3) * .035;

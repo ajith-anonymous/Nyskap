@@ -22,7 +22,7 @@ Client logos, stills and films load from Firebase Hosting, not from Vercel. Afte
 
 ## Contact forms
 
-Both forms post to `api/contact.mjs`, which emails nyskap2026@gmail.com through Resend. In Vercel, add the environment variable `RESEND_API_KEY` and redeploy. Without it, or on localhost, the visitor's email app opens with the message written out.
+Both forms post to `api/contact.mjs`, which emails nyskap2026@gmail.com through Resend. In Vercel, add the environment variable `RESEND_API_KEY` and redeploy. Without it, or on localhost, the visitor gets the message ready to send from Gmail or their email app.
 
 Without a verified domain, Resend only delivers to the address the Resend account was created with. Once the domain is verified there, set `CONTACT_FROM` to a sender on it.
 

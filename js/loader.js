@@ -140,7 +140,7 @@
 
   /* ---------------- sequence ---------------- */
   const easeInOutSine = t => -(Math.cos(Math.PI * t) - 1) / 2;
-  const DRAW_MS = 2800;
+  const DRAW_MS = 1500;
   function runDraw() {
     return new Promise(res => {
       const t0 = performance.now();
@@ -170,14 +170,14 @@
   addEventListener('keydown', e => { if (e.key === 'Escape') skip(); }, { once: true });
 
   async function play() {
-    await wait(350);
+    await wait(120);
     await runDraw();
     // star pops in after the signature
-    await tween(520, t => { dot.style.transform = `scale(${backOut(t)})`; });
-    await wait(380);
+    await tween(340, t => { dot.style.transform = `scale(${backOut(t)})`; });
+    await wait(100);
     const sigG = svg.querySelector('.sig-pens');
     // fade counter + signature, warp stars
-    await tween(650, t => {
+    await tween(380, t => {
       num.style.opacity = document.getElementById('loaderSkip').style.opacity = 1 - t;
       sigG.style.opacity = 1 - t;
       document.querySelector('.loader__meta').style.opacity = 1 - t;
@@ -191,14 +191,14 @@
     const far = Math.hypot(Math.max(cx, innerWidth - cx), Math.max(cy, innerHeight - cy));
     const target = (far * 2.1) / 14;
     window.dispatchEvent(new CustomEvent('nyskap:reveal'));
-    await tween(900, t => {
+    await tween(620, t => {
       dot.style.transform = `scale(${2.8 + (target - 2.8) * t})`;
       warp = 1 - t * .3;
     }, expoIn);
     // white flash → reveal the hero
     loader.style.background = 'transparent';
     starAlpha = 0;
-    await tween(800, t => { dot.style.opacity = 1 - t; }, expoOut);
+    await tween(420, t => { dot.style.opacity = 1 - t; }, expoOut);
     finish();
   }
 

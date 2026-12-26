@@ -5,7 +5,7 @@
   /* ---------- smooth scroll ---------- */
   let lenis = null;
   if (window.Lenis && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    lenis = new Lenis({ lerp: .09, wheelMultiplier: 1 });
+    lenis = new Lenis({ lerp: .135, wheelMultiplier: 1 });
     lenis.stop();
     window.__lenis = lenis;
     requestAnimationFrame(function raf(t) { lenis.raf(t); requestAnimationFrame(raf); });
@@ -13,9 +13,28 @@
       if (a.closest('.menu')) return;
       const id = a.getAttribute('href'); if (id.length < 2) return;
       const el = document.querySelector(id); if (!el) return;
-      e.preventDefault(); lenis.scrollTo(el, { duration: 1.6 });
+      e.preventDefault(); travelTo(el);
     }));
   }
+  // near: a short glide. Far: a quick fade straight to it, so a button never makes anyone wait
+  const veil = document.body.appendChild(Object.assign(document.createElement('div'), { className: 'veil' }));
+  function travelTo(el) {
+    const far = Math.abs(el.getBoundingClientRect().top);
+    if (!lenis) { el.scrollIntoView(); return; }
+    if (far < innerHeight * 1.6) { lenis.scrollTo(el, { duration: .8, force: true }); return; }
+    veil.classList.add('is-on');
+    setTimeout(() => {
+      lenis.scrollTo(el, { immediate: true, force: true });
+      requestAnimationFrame(() => requestAnimationFrame(() => veil.classList.remove('is-on')));
+    }, 140);
+  }
+  // pages of this site are fetched as soon as someone reaches for their link
+  const got = new Set([location.pathname]);
+  const fetchAhead = e => {
+    const a = e.target.closest && e.target.closest('a[href]'); if (!a || a.origin !== location.origin || got.has(a.pathname)) return;
+    got.add(a.pathname); document.head.append(Object.assign(document.createElement('link'), { rel: 'prefetch', href: a.pathname + a.search }));
+  };
+  ['pointerover', 'touchstart', 'focusin'].forEach(t => document.addEventListener(t, fetchAhead, { passive: true }));
 
   /* ---------- on loader finished ---------- */
   function start() {
@@ -92,24 +111,24 @@
       return;
     }
     // 1 — focus in
-    chs.forEach((c, i) => setTimeout(() => c.classList.remove('is-pre'), 150 + i * 90));
-    await wait(150 + chs.length * 90 + 1300);
+    chs.forEach((c, i) => setTimeout(() => c.classList.remove('is-pre'), 60 + i * 55));
+    await wait(60 + chs.length * 55 + 620);
     // 2 — fly to the brand slot (FLIP)
     const a = word.getBoundingClientRect(), b = brandName.getBoundingClientRect();
     const k = b.width / a.width;
     const dx = b.left - a.left, dy = (b.top + b.height / 2) - (a.top + a.height * k / 2);
     const fly = word.animate([{ transform: 'none' }, { transform: `translate(${dx}px, ${dy}px) scale(${k})` }],
-      { duration: 1150, easing: 'cubic-bezier(.76,0,.24,1)', fill: 'forwards' });
+      { duration: 820, easing: 'cubic-bezier(.76,0,.24,1)', fill: 'forwards' });
+    revealChrome();                                    // the buttons are there while the name is still moving
     await fly.finished;
     // 3 — hand over to the real nav brand, pop the logo
     navEl.classList.add('is-branded');
     word.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 300, fill: 'forwards' })
       .finished.then(() => word.parentElement.classList.add('is-gone'));
-    revealChrome();
     lenis && lenis.start();
-    await wait(350);
+    await wait(80);
     // tagline writes left to right
-    lcs.forEach((c, i) => setTimeout(() => c.classList.remove('is-pre'), i * 34));
+    lcs.forEach((c, i) => setTimeout(() => c.classList.remove('is-pre'), i * 20));
     // the first word gets the same time on screen as the rest: count from when
     // its own last letter has settled, not from the end of the whole intro
     const lastLetter = [...line.querySelectorAll('.hl')][1].querySelector('.lc:last-child');
@@ -117,7 +136,7 @@
     const armFlip = () => { if (!flipping) { flipping = true; setTimeout(startFlip, HOLD); } };
     lastLetter.addEventListener('transitionend', e => { if (e.propertyName === 'opacity') armFlip(); });
     setTimeout(armFlip, 5000);   // safety net if the transition never reports back
-    await wait(lcs.length * 34 + 250);
+    await wait(160);
     sub.classList.add('is-in');
   }
 
@@ -211,7 +230,7 @@
     e.preventDefault();
     const el = document.querySelector(a.getAttribute('href'));
     setMenu(false);
-    setTimeout(() => (lenis ? lenis.scrollTo(el, { duration: 1.6 }) : el.scrollIntoView({ behavior: 'smooth' })), 450);
+    travelTo(el);
   }));
 
   /* ---------- line masks start hidden until the loader finishes ---------- */

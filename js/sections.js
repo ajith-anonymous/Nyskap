@@ -183,7 +183,7 @@
     const r = await D.send({ kind: 'message', subject: `New project: ${v('company') || v('name')}`, text, email: v('email') });
     btn.disabled = false;
     if (r.sent) { status.textContent = 'Message received. We reply within one business day.'; form.reset(); return; }
-    status.textContent = 'One last step: press send in the email app that just opened.';
-    $('#msgMail').href = r.link; $('#msgCopy').dataset.copy = text; acts.hidden = false;
+    status.textContent = 'Not sent yet. Your message is ready, choose how to send it:';
+    $('#msgGmail').href = r.gmail; $('#msgMail').href = r.link; $('#msgCopy').dataset.copy = text; acts.hidden = false;
   });
 })();
